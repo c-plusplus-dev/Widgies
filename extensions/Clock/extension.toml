@@ -1,0 +1,16 @@
+name = "Clock"
+headers = ["GumExtension.hpp"]
+sources = ["Clock.cpp"]
+frameworks = []
+
+[functions.secondAngle]
+params = []
+return = "float"
+
+[functions.minuteAngle]
+params = []
+return = "float"
+
+[functions.hourAngle]
+params = []
+return = "float"

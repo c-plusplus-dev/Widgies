@@ -1,0 +1,77 @@
+import WidgetPacket
+import Clock
+
+def loop(widget: WidgetPacket.Widget, frameCount: int): int {
+
+    widget.Draw.send(widget.Draw.ColorRect(
+        WidgetPacket.Rect(0, 0, 100, 100),
+        WidgetPacket.Color(0, 0, 0, 255),
+        1
+    ))
+
+    widget.Draw.send(widget.Draw.Circle(
+        50, 50,
+        45,
+        WidgetPacket.Color(255, 255, 255, 255)
+    ))
+
+    let cx: float = 50.0
+    let cy: float = 50.0
+    let PI: float = 3.14159265358979
+    let radius: float = 37.0
+    for i in 0->12 {
+        let angle: float = (i * 30 - 90) * PI / 180
+        let x: float = cx + cos(angle) * radius
+        let y: float = cy + sin(angle) * radius
+        let hour: int = (i + 11) % 12 + 1;
+        widget.Draw.send(widget.Draw.Text(
+            x, y,
+            fmt("{}", hour),
+            WidgetPacket.Color(0, 0, 0, 255),
+            1
+        ))
+    }
+
+    let r1: float = 30
+    let r2: float = 20
+
+    let angle: float = hourAngle()
+    let x: float = cx + sin(angle) * r2
+    let y: float = cy - cos(angle) * r2
+    widget.Draw.send(widget.Draw.Line(
+        50, 50,
+        x, y,
+        2,
+        WidgetPacket.Color(0, 0, 0, 255)
+    ))
+
+    let angle2: float = minuteAngle()
+    let x2: float = cx + sin(angle2) * r1
+    let y2: float = cy - cos(angle2) * r1
+    widget.Draw.send(widget.Draw.Line(
+        50, 50,
+        x2, y2,
+        2,
+        WidgetPacket.Color(0, 0, 0, 255)
+    ))
+
+    let angle3: float = secondAngle()
+    let x3: float = cx + sin(angle3) * r1
+    let y3: float = cy - cos(angle3) * r1
+    widget.Draw.send(widget.Draw.Line(
+        50, 50,
+        x3, y3,
+        2,
+        WidgetPacket.Color(255, 0, 0, 255)
+    ))
+
+    widget.Draw.send(widget.Draw.Circle(
+        50, 50,
+        3,
+        WidgetPacket.Color(0, 0, 0, 255)
+    ))
+    return 0
+}
+
+let widget = WidgetPacket.Widget()
+widget.start(loop)

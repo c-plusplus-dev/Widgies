@@ -1,0 +1,15 @@
+// Loading the same font file a second time (e.g. at a different
+// point size) hits this every time -- it's not a real failure,
+// the font is already available to the process either way.
+bool alreadyRegistered = error && CFErrorGetCode(error) == kCTFontManagerErrorAlreadyRegistered;
+if (error) {
+    if (!alreadyRegistered) {
+        CFStringRef errorDesc = CFErrorCopyDescription(error);
+        NSLog(@"Failed to register font: %@", errorDesc);
+        CFRelease(errorDesc);
+    }
+    CFRelease(error);
+}
+if (!alreadyRegistered) {
+    return nil;
+}

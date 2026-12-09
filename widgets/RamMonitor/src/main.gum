@@ -1,0 +1,47 @@
+import WidgetPacket
+import RamMonitor
+
+def loop(widget: WidgetPacket.Widget, frameCount: int): int {
+    calculateRamUsage()
+
+    widget.Draw.send(widget.Draw.ColorRect(
+        WidgetPacket.Rect(0, 0, 220, 63),
+        WidgetPacket.Color(0, 0, 0, 255),
+        1
+    ))
+
+    let off = 200 / ramUsagesCount;
+
+    for i in 0->ramUsagesCount - 1 { # -1 to prevent overflow
+        let height = ramUsages[i] / 100.0 * 20;
+        let nextHeight = ramUsages[i + 1] / 100.0 * 20;
+        widget.Draw.send(widget.Draw.Line(
+            10 + i * off,
+            10 + (20 - height),
+            10 + (i + 1) * off,
+            10 + (20 - nextHeight),
+            2,
+            WidgetPacket.Color(255, 0, 0, 255)
+        ))
+    }
+
+    let ramUsedGiB = ramUsedBytes / 1024.0 / 1024.0 / 1024.0
+    let ramTotalGiB = ramTotalBytes / 1024.0 / 1024.0 / 1024.0
+    let upperU: int = ramUsedGiB
+    let lowerU: int = (ramUsedGiB - upperU) * 100 + 0.5
+    if lowerU == 100 {
+        upperU = upperU + 1
+        lowerU = 0
+    }
+
+    widget.Draw.send(widget.Draw.Text(
+        10,
+        40,
+        fmt("{}.{:02}GiB / {}GiB", upperU, lowerU, ramTotalGiB),
+        WidgetPacket.Color(255, 255, 255, 255)
+    ))
+    return 0
+}
+
+let widget = WidgetPacket.Widget()
+widget.start(loop)

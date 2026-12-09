@@ -1,0 +1,108 @@
+object Color {
+    def construct(this, r: int, g: int, b: int, a: int) {
+        let this.r = r
+        let this.g = g
+        let this.b = b
+        let this.a = a
+    }
+
+    def __print(this) {
+        return fmt("{}\x1F{}\x1F{}\x1F{}", this.r, this.g, this.b, this.a)
+    }
+}
+
+object Rect {
+    def construct(this, x: float, y: float, w: float, h: float) {
+        let this.x = x
+        let this.y = y
+        let this.w = w
+        let this.h = h
+    }
+
+    def __print(this) {
+        return fmt("{}\x1F{}\x1F{}\x1F{}", this.x, this.y, this.w, this.h)
+    }
+}
+
+object WidgetDraw {
+    def construct(this) {}
+
+    def send(this, drawable: int) {} # just for da looks
+
+    def ColorRect(this, rect: Rect, color: Color, squircle: int = 0) {
+        print(fmt("RECT\x1F{}\x1F{}\x1F{}", rect, color, squircle))
+        return 0
+    }
+
+    def Line(this, x1: float, y1: float, x2: float, y2: float, thickness: float, color: Color) {
+        print(fmt(
+            "LINE\x1F{}\x1F{}\x1F{}\x1F{}\x1F{}\x1F{}",
+            x1,
+            y1,
+            x2,
+            y2,
+            thickness,
+            color
+        ))
+        return 0
+    }
+
+    def Text(this, x: float, y: float, text: str, color: Color, centered: int = 0) {
+        print(fmt(
+            "TEXT\x1F{}\x1F{}\x1F{}\x1F{}\x1F{}",
+            x,
+            y,
+            text,
+            color,
+            centered
+        ))
+        return 0
+    }
+
+    def Circle(this, cx: float, cy: float, r: float, color: Color) {
+        print(fmt(
+            "CIRCLE\x1F{}\x1F{}\x1F{}\x1F{}",
+            cx,
+            cy,
+            r,
+            color
+        ))
+        return 0
+    }
+
+    def Image(this, imagePath: str, rect: Rect, squircle: int = 0) {
+        print(fmt(
+            "IMAGE\x1F{}\x1F{}\x1F{}",
+            imagePath,
+            rect,
+            squircle
+        ))
+        return 0
+    }
+}
+
+
+object Widget {
+    def construct(this) {
+        let this.Draw = WidgetDraw()
+        let this.frameCount: int = 0
+        let this.persistentStorage: dict = {}
+    }
+
+    def start(this, [loop](widget: Widget, frameCount: int): int) {
+        let run: bool = true
+
+        while run {
+            let line: str = readLine()
+
+            if line == "RENDER" {
+                if loop(this, this.frameCount) != 0 {
+                    run = false
+                }
+
+                print("END")
+                this.frameCount += 1
+            }
+        }
+    }
+}

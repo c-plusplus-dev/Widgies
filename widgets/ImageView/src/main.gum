@@ -1,0 +1,145 @@
+import WidgetPacket
+
+def loop(widget: WidgetPacket.Widget, frameCount: int): int {
+
+    let images = [
+        {"path": "ProfilePicture.jpg", "w": 512, "h": 512},
+        {"path": "Sequoia.jpg", "w": 214, "h": 130}
+    ]
+
+
+    if frameCount == 0 {
+
+        let maxW: int = 0
+        let maxH: int = 0
+
+        for image in images {
+            maxW = max(maxW, image["w"])
+            maxH = max(maxH, image["h"])
+        }
+
+        widget.persistentStorage["maxW"] = maxW
+        widget.persistentStorage["maxH"] = maxH
+
+        widget.persistentStorage["index"] = 0
+        widget.persistentStorage["state"] = 0
+        widget.persistentStorage["timer"] = 0
+
+        widget.persistentStorage["width"] = images[0]["w"]
+        widget.persistentStorage["height"] = images[0]["h"]
+
+        widget.persistentStorage["startW"] = images[0]["w"]
+        widget.persistentStorage["startH"] = images[0]["h"]
+    }
+
+
+    let index: int = widget.persistentStorage["index"]
+    let state: int = widget.persistentStorage["state"]
+    let timer: int = widget.persistentStorage["timer"]
+
+
+    let width: float = widget.persistentStorage["width"]
+    let height: float = widget.persistentStorage["height"]
+
+
+    if state == 0 {
+
+        widget.persistentStorage["timer"] = timer + 1
+
+        if timer >= 60 {
+
+            widget.persistentStorage["startW"] = width
+            widget.persistentStorage["startH"] = height
+
+            widget.persistentStorage["state"] = 1
+            widget.persistentStorage["timer"] = 0
+        }
+    }
+
+
+    elif state == 1 {
+
+        let next: int = (index + 1) % len(images)
+
+        let targetW: float = images[next]["w"]
+        let targetH: float = images[next]["h"]
+
+        let startW: float = widget.persistentStorage["startW"]
+        let startH: float = widget.persistentStorage["startH"]
+
+        let progress: float = min(timer / 30.0, 1)
+
+        let eased: float = progress * progress * (3 - 2 * progress)
+
+
+        widget.persistentStorage["width"] =
+            startW + (targetW - startW) * eased
+
+        widget.persistentStorage["height"] =
+            startH + (targetH - startH) * eased
+
+
+        widget.persistentStorage["timer"] = timer + 1
+
+
+        if progress >= 1 {
+            widget.persistentStorage["state"] = 2
+            widget.persistentStorage["timer"] = 0
+        }
+    }
+
+
+    elif state == 2 {
+
+        let next: int = (index + 1) % len(images)
+
+        widget.persistentStorage["index"] = next
+        widget.persistentStorage["width"] = images[next]["w"]
+        widget.persistentStorage["height"] = images[next]["h"]
+
+        widget.persistentStorage["state"] = 0
+        widget.persistentStorage["timer"] = 0
+    }
+
+
+    # Always draw inside the maximum widget bounds
+
+    let mw: int = widget.persistentStorage["maxW"]
+    let mh: int = widget.persistentStorage["maxH"]
+
+    let maxRect = WidgetPacket.Rect(
+        0,
+        0,
+        mw,
+        mh
+    )
+
+    widget.Draw.send(widget.Draw.ColorRect(
+        maxRect,
+        WidgetPacket.Color(0, 0, 0, 255),
+        1
+    ))
+
+    mw = widget.persistentStorage["width"]
+    mh = widget.persistentStorage["height"]
+    let imageRect = WidgetPacket.Rect(
+        0,
+        0,
+        mw,
+        mh
+    )
+
+    let path: str = images[index]["path"]
+    widget.Draw.send(widget.Draw.Image(
+        path,
+        imageRect,
+        1
+    ))
+
+
+    return 0
+}
+
+
+let widget = WidgetPacket.Widget()
+widget.start(loop)

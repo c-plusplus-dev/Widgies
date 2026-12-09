@@ -1,0 +1,112 @@
+import WidgetPacket
+import Calender
+
+def loop(widget: WidgetPacket.Widget, frameCount: int): int {
+    let monthNames = [
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December"
+    ]
+    let year: int = getYear()
+    let febDays: int = 0
+    if year % 4 == 0 { febDays = 1 }
+    let monthDays = [
+            31,
+            28 + febDays,
+            31,
+            30,
+            31,
+            30,
+            31,
+            31,
+            30,
+            31,
+            30,
+            31
+    ]
+    let month: int = getMonth()
+    let days: int = monthDays[month]
+    let offset: int = getMonthOffset()
+    let weeks: float = (days + offset) / 7.0
+    let w: int = weeks
+    let uWeeks: int = weeks
+    let today: int = getToday()
+    widget.Draw.send(widget.Draw.ColorRect(
+        WidgetPacket.Rect(0, 0, 200, 40+uWeeks*20+20+30),
+        WidgetPacket.Color(0, 0, 0, 255),
+        1
+    ))
+    widget.Draw.send(widget.Draw.Text(
+        100, 20,
+        fmt("{} {}", monthNames[month], year),
+        WidgetPacket.Color(255, 0, 0, 255),
+        1
+    ))
+    widget.Draw.send(widget.Draw.Text(
+        100, 50,
+        "M  T  W  T  F  S  S",
+        WidgetPacket.Color(192, 192, 192, 255),
+        1
+    ))
+    let y = 70.0
+    let x = 0.0
+    let day = 1
+    for i in 0->w {
+        x = 100 - 23.4*3
+        let o = 0
+        if i == 0 {
+            o = offset
+            x += (23.4 * o)
+        }
+        for j in 1=>7-o {
+            if day == today {
+                widget.Draw.send(widget.Draw.Circle(
+                    x, y,
+                    10,
+                    WidgetPacket.Color(255, 0, 0, 255)
+                ))
+            }
+            widget.Draw.send(widget.Draw.Text(
+                x, y,
+                fmt("{}", day),
+                WidgetPacket.Color(255, 255, 255, 255),
+                1
+            ))
+            x += 23.4
+            day += 1
+        }
+        y += 20
+    }
+    x = 100 - 23.4*3
+    let rest = days - w * 7 + offset
+    for j in 1=>rest {
+        if day == today {
+            widget.Draw.send(widget.Draw.Circle(
+                x, y,
+                10,
+                WidgetPacket.Color(255, 0, 0, 255)
+            ))
+        }
+        widget.Draw.send(widget.Draw.Text(
+            x, y,
+            fmt("{}", day),
+            WidgetPacket.Color(255, 255, 255, 255),
+            1
+        ))
+        x += 23.4
+        day += 1
+    }
+    return 0
+}
+
+let widget = WidgetPacket.Widget()
+widget.start(loop)

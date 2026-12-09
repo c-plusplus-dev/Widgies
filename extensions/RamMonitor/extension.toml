@@ -1,0 +1,8 @@
+name = "RamMonitor"
+headers = ["RamMonitor.hpp"]
+sources = ["RamMonitor.cpp"]
+frameworks = []
+
+[functions.calculateRamUsage]
+params = []
+return = "void"

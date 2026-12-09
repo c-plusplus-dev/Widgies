@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="Widgies icon">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2749CC" />
+      <stop offset="100%" stop-color="#27B8A5" />
+    </linearGradient>
+
+    <style>
+      .tile { rx: 36; ry: 36 }
+      .icon-stroke { stroke-linecap: round; stroke-linejoin: round }
+    </style>
+  </defs>
+
+  <rect x="64" y="64" width="896" height="896" rx="192" ry="192" fill="url(#bgGrad)" />
+
+  <rect x="152" y="152" width="720" height="720" rx="140" ry="140" fill-opacity="0.1" fill="#FFFFFF" />
+
+  <g transform="translate(200,210)">
+    <rect width="240" height="200" rx="28" ry="28" fill="#ffffff" fill-opacity="0.98" />
+
+    <g opacity="0.18" stroke="#000" stroke-width="2">
+      <path d="M12 24 L228 24" />
+      <path d="M12 72 L228 72" />
+      <path d="M12 120 L228 120" />
+      <path d="M12 168 L228 168" />
+    </g>
+
+    <polyline points="18,150 60,100 110,122 160,68 210,90" fill="none" stroke="#2749CC" stroke-width="10" class="icon-stroke" stroke-linejoin="round" stroke-linecap="round" />
+
+    <g fill="#2749CC">
+      <circle cx="18" cy="150" r="8" />
+      <circle cx="60" cy="100" r="8" />
+      <circle cx="110" cy="122" r="8" />
+      <circle cx="160" cy="68" r="8" />
+      <circle cx="210" cy="90" r="8" />
+    </g>
+  </g>
+
+
+  <g transform="translate(584,210)">
+    <rect width="240" height="200" rx="28" ry="28" fill="#ffffff" fill-opacity="0.98" />
+    <rect x="22" y="26" width="196" height="36" rx="8" fill="#DCE4F3" />
+    <rect x="22" y="78" width="150" height="20" rx="6" fill="#EBF0FA" />
+    <rect x="22" y="110" width="120" height="20" rx="6" fill="#EBF0FA" />
+    <rect x="22" y="142" width="180" height="20" rx="6" fill="#EBF0FA" />
+  </g>
+
+
+  <g transform="translate(200,462)">
+    <rect width="360" height="200" rx="28" ry="28" fill="#ffffff" fill-opacity="0.98" />
+    <circle cx="100" cy="100" r="56" fill="#EBF0FA" />
+    <circle cx="100" cy="100" r="56" fill="none" stroke="#7A89F0" stroke-width="6" />
+
+    <line x1="100" y1="100" x2="100" y2="70" stroke="#2331D1" stroke-width="8" stroke-linecap="round" />
+
+    <line x1="100" y1="100" x2="130" y2="100" stroke="#2331D1" stroke-width="6" stroke-linecap="round" />
+
+    <circle cx="100" cy="100" r="6" fill="#2331D1" />
+
+
+    <rect x="200" y="42" width="120" height="20" rx="6" fill="#DCE4F3" />
+    <rect x="200" y="74" width="80" height="14" rx="6" fill="#EBF0FA" />
+  </g>
+
+
+  <g transform="translate(584,462)">
+    <rect width="240" height="200" rx="28" ry="28" fill="#ffffff" fill-opacity="0.98" />
+
+    <g transform="translate(30,35)">
+      <rect x="0" y="24" width="160" height="110" rx="16" ry="16" fill="#EBF0FA" />
+      <rect x="12" y="12" width="160" height="110" rx="16" ry="16" fill="#DCE4F3" />
+      <rect x="24" y="0" width="160" height="110" rx="16" ry="16" fill="#C0F1E8" />
+      <rect x="36" y="48" width="92" height="10" rx="5" fill="#A2D6CB" />
+      <rect x="36" y="70" width="60" height="10" rx="5" fill="#A2D6CB" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+# Gum extension for the CpuMonitor widget.
+#
+# `import CpuMonitor` in CpuMonitor's main.gum pulls in calculateCpuUsage(),
+# which used to be hardcoded into gumc's builtins (gum-builtins.hpp) even
+# though it's entirely CpuMonitor-specific. Native, widget-specific code
+# belongs here instead of in the general-purpose language builtins.
+#
+# Installed to ~/Library/Application Support/Widgies/extensions/CpuMonitor
+# via `make` (see Widgies/Makefile), same as the widgets/ folder.
+
+name = "CpuMonitor"
+headers = ["CpuMonitor.hpp"]
+sources = ["CpuMonitor.cpp"]
+frameworks = []
+
+[functions.calculateCpuUsage]
+params = []
+return = "void"

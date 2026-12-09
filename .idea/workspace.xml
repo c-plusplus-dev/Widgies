@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="BackendCodeEditorMiscSettings">
+    <option name="/Default/Environment/Hierarchy/GeneratedFilesCacheKey/Timestamp/@EntryValue" value="6" type="long" />
+    <option name="/Default/Housekeeping/FeatureSuggestion/FeatureSuggestionManager/DisabledSuggesters/=SwitchToGoToActionSuggester/@EntryIndexedValue" value="true" type="bool" />
+    <option name="/Default/Housekeeping/GlobalSettingsUpgraded/IsUpgraded/@EntryValue" value="true" type="bool" />
+    <option name="/Default/Housekeeping/OptionsDialog/SelectedPageId/@EntryValue" value="RiderCppLiveTemplatesSettings" type="string" />
+    <option name="/Default/RiderDebugger/RiderRestoreDecompile/RestoreDecompileSetting/@EntryValue" value="false" type="bool" />
+  </component>
+  <component name="CMakePresetLoader">{
+  &quot;useNewFormat&quot;: true
+}</component>
+  <component name="CMakeProjectFlavorService">
+    <option name="flavorId" value="CMakePlainProjectFlavor" />
+  </component>
+  <component name="CMakeReloadState">
+    <option name="reloaded" value="true" />
+  </component>
+  <component name="CMakeRunConfigurationManager">
+    <generated>
+      <config projectName="Widgies" targetName="SplashScreen" />
+      <config projectName="Widgies" targetName="VariableOffset" folderName="Examples" />
+      <config projectName="Widgies" targetName="PolygonSamples" folderName="Examples" />
+      <config projectName="Widgies" targetName="Inflate" folderName="Examples" />
+      <config projectName="Widgies" targetName="Clipper2utils" folderName="Libraries" />
+      <config projectName="Widgies" targetName="UnionClipping" folderName="Examples" />
+      <config projectName="Widgies" targetName="gtest" folderName="GTest" />
+      <config projectName="Widgies" targetName="Clipper2" folderName="Libraries" />
+      <config projectName="Widgies" targetName="MemLeakTest" folderName="Examples" />
+      <config projectName="Widgies" targetName="Triangulation" folderName="Examples" />
+      <config projectName="Widgies" targetName="ClipperTests" folderName="Tests" />
+      <config projectName="Widgies" targetName="RandomClipping" folderName="Examples" />
+      <config projectName="Widgies" targetName="Benchmarks" folderName="Examples" />
+      <config projectName="Widgies" targetName="RectClipping" folderName="Examples" />
+      <config projectName="Widgies" targetName="SimpleClipping" folderName="Examples" />
+      <config projectName="Widgies" targetName="ClipperTestsZ" folderName="Tests" />
+      <config projectName="Widgies" targetName="Clipper2Zutils" folderName="Libraries" />
+      <config projectName="Widgies" targetName="gtest_main" folderName="GTest" />
+      <config projectName="Widgies" targetName="Widgies" />
+      <config projectName="Widgies" targetName="UsingZ" folderName="Examples" />
+      <config projectName="Widgies" targetName="Clipper2Z" folderName="Libraries" />
+    </generated>
+  </component>
+  <component name="CMakeSettings">
+    <configurations>
+      <configuration PROFILE_NAME="Debug" ENABLED="true" CONFIG_NAME="Debug" />
+    </configurations>
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="ba91896d-a60a-4fc9-be60-20c6ba11f108" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ClangdSettings">
+    <option name="formatViaClangd" value="false" />
+  </component>
+  <component name="CurrentDebugProfile">
+    <option name="debugProfileId" value="f057824a-7e5f-4904-90bf-dd7b729cf6fd" />
+  </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="552" />
+  </component>
+  <component name="ExecutionTargetManager" SELECTED_TARGET="CMakeBuildProfile:Debug" />
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/third_party/Clipper2" />
+    <option name="ROOT_SYNC" value="SYNC" />
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/src/Splash/Splash.cpp" root0="FORCE_HIGHLIGHTING" />
+  </component>
+  <component name="MacroExpansionManager">
+    <option name="directoryName" value="22UC6XBO" />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.6746656805951723" />
+      <entry key="MS500" value="3.190062862580636" />
+      <entry key="S2" value="4.647554010863165" />
+      <entry key="S5" value="7.049707549179435" />
+      <entry key="S10" value="9.166951344728307" />
+      <entry key="S30" value="11.734599015621336" />
+      <entry key="S60" value="14.911270376885899" />
+      <entry key="M2" value="23.732638217789404" />
+      <entry key="M5" value="45.49974116011551" />
+      <entry key="M10" value="62.35184286471369" />
+      <entry key="M15" value="70.19352768661712" />
+      <entry key="M30" value="80.87357911995498" />
+      <entry key="H1" value="95.49413944710571" />
+      <entry key="H2" value="121.46231600361683" />
+      <entry key="H4" value="151.78294060070016" />
+      <entry key="D1" value="320.97761180689866" />
+      <entry key="W1" value="1079.5418063611437" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="3.411452569891008E-155" />
+      <entry key="M10" value="1.5799978587385815E-77" />
+      <entry key="M15" value="1.2854544397232293E-51" />
+      <entry key="M30" value="1.0668329593043415E-25" />
+      <entry key="H1" value="9.782479913345155E-13" />
+      <entry key="H2" value="2.978678531140345E-6" />
+      <entry key="H4" value="0.005283506804090208" />
+      <entry key="D1" value="4.682461341117395" />
+      <entry key="W1" value="26.188083377866604" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.6404352943410963" />
+      <entry key="MS500" value="3.1760441591421684" />
+      <entry key="S2" value="4.6419107724966455" />
+      <entry key="S5" value="7.046023453464741" />
+      <entry key="S10" value="9.164465095854883" />
+      <entry key="S30" value="11.733052552688184" />
+      <entry key="S60" value="14.909061129690235" />
+      <entry key="M2" value="23.729924082102663" />
+      <entry key="M5" value="45.49744172662091" />
+      <entry key="M10" value="62.350239590323724" />
+      <entry key="M15" value="70.19220887672031" />
+      <entry key="M30" value="80.87244738631105" />
+      <entry key="H1" value="95.49317002119777" />
+      <entry key="H2" value="121.4616143985236" />
+      <entry key="H4" value="151.78777922244112" />
+      <entry key="D1" value="325.6595875136505" />
+      <entry key="W1" value="1105.7295887350022" />
+    </decayedShown>
+  </component>
+  <component name="ProjectApplicationVersion">
+    <option name="ide" value="CLion" />
+    <option name="majorVersion" value="2025" />
+    <option name="minorVersion" value="2.4" />
+    <option name="productBranch" value="Classic" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6
+}</component>
+  <component name="ProjectId" id="35IXxT51IKYTh0m8JyGM9xNktQJ" />
+  <component name="ProjectStatusUIService">{
+  &quot;uiKindId&quot;: &quot;Widget&quot;
+}</component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "CMake Application.SplashScreen.executor": "Run",
+    "CMake Application.Widgies.executor": "Run",
+    "CidrDebugProfileConversion": "true",
+    "CidrDebugProfileConversion262": "true",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.RadMigrateCodeStyle": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "RunOnceActivity.west.config.association.type.startup.service": "true",
+    "SHELLCHECK.PATH": "/Users/ayaan/Library/Application Support/JetBrains/CLion2026.2/plugins/Shell Script/shellcheck",
+    "Shell Script.Make.executor": "Run",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultAutoModeForALLUsers.v1": "true",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "main",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "/Users/ayaan/CLionProjects/Widgies/widgets/ImageView/resources",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "preferences.lookFeel",
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/widgets/ImageView/resources" />
+      <recent name="$PROJECT_DIR$/dist/Widgies.app/Contents/Resources" />
+      <recent name="$PROJECT_DIR$/extensions" />
+      <recent name="$PROJECT_DIR$/widgets/Calender" />
+      <recent name="$PROJECT_DIR$/assets" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/widgets/ImageView/resources" />
+      <recent name="$PROJECT_DIR$/extensions/Clock" />
+      <recent name="$PROJECT_DIR$/src/Render" />
+      <recent name="$PROJECT_DIR$/assets" />
+    </key>
+  </component>
+  <component name="RunManager" selected="CMake Application.Widgies">
+    <configuration default="true" type="CLionExternalRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
+      <method v="2">
+        <option name="CLION.EXTERNAL.BUILD" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ClipperTests" type="CMakeGoogleTestRunConfigurationType" factoryName="Google Test" folderName="Tests" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Widgies" TARGET_NAME="ClipperTests" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="Widgies" RUN_TARGET_NAME="ClipperTests" TEST_MODE="SUITE_TEST">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+        <option name="BeforeTestRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ClipperTestsZ" type="CMakeGoogleTestRunConfigurationType" factoryName="Google Test" folderName="Tests" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Widgies" TARGET_NAME="ClipperTestsZ" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="Widgies" RUN_TARGET_NAME="ClipperTestsZ" TEST_MODE="SUITE_TEST">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+        <option name="BeforeTestRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Benchmarks" type="CMakeRunConfiguration" factoryName="Application" folderName="Examples" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Widgies" TARGET_NAME="Benchmarks" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="Widgies" RUN_TARGET_NAME="Benchmarks">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Clipper2" type="CMakeRunConfiguration" factoryName="Application" folderName="Libraries" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Widgies" TARGET_NAME="Clipper2" CONFIG_NAME="Debug">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Clipper2Z" type="CMakeRunConfiguration" factoryName="Application" folderName="Libraries" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Widgies" TARGET_NAME="Clipper2Z" CONFIG_NAME="Debug">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Clipper2Zutils" type="CMakeRunConfiguration" factoryName="Application" folderName="Libraries" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Widgies" TARGET_NAME="Clipper2Zutils" CONFIG_NAME="Debug">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Clipper2utils" type="CMakeRunConfiguration" factoryName="Application" folderName="Libraries" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Widgies" TARGET_NAME="Clipper2utils" CONFIG_NAME="Debug">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Inflate" type="CMakeRunConfiguration" factoryName="Application" folderName="Examples" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Widgies" TARGET_NAME="Inflate" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="Widgies" RUN_TARGET_NAME="Inflate">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MemLeakTest" type="CMakeRunConfiguration" factoryName="Application" folderName="Examples" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Widgies" TARGET_NAME="MemLeakTest" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="Widgies" RUN_TARGET_NAME="MemLeakTest">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="PolygonSamples" type="CMakeRunConfiguration" factoryName="Application" folderName="Examples" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Widgies" TARGET_NAME="PolygonSamples" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="Widgies" RUN_TARGET_NAME="PolygonSamples">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="RandomClipping" type="CMakeRunConfiguration" factoryName="Application" folderName="Examples" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Widgies" TARGET_NAME="RandomClipping" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="Widgies" RUN_TARGET_NAME="RandomClipping">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="RectClipping" type="CMakeRunConfiguration" factoryName="Application" folderName="Examples" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Widgies" TARGET_NAME="RectClipping" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="Widgies" RUN_TARGET_NAME="RectClipping">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="SimpleClipping" type="CMakeRunConfiguration" factoryName="Application" folderName="Examples" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Widgies" TARGET_NAME="SimpleClipping" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="Widgies" RUN_TARGET_NAME="SimpleClipping">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="SplashScreen" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Widgies" TARGET_NAME="SplashScreen" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="Widgies" RUN_TARGET_NAME="SplashScreen">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Triangulation" type="CMakeRunConfiguration" factoryName="Application" folderName="Examples" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Widgies" TARGET_NAME="Triangulation" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="Widgies" RUN_TARGET_NAME="Triangulation">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="UnionClipping" type="CMakeRunConfiguration" factoryName="Application" folderName="Examples" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Widgies" TARGET_NAME="UnionClipping" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="Widgies" RUN_TARGET_NAME="UnionClipping">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="UsingZ" type="CMakeRunConfiguration" factoryName="Application" folderName="Examples" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Widgies" TARGET_NAME="UsingZ" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="Widgies" RUN_TARGET_NAME="UsingZ">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="VariableOffset" type="CMakeRunConfiguration" factoryName="Application" folderName="Examples" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Widgies" TARGET_NAME="VariableOffset" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="Widgies" RUN_TARGET_NAME="VariableOffset">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Widgies" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" WORKING_DIR="file://$PROJECT_DIR$" PASS_PARENT_ENVS_2="true" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="Widgies" RUN_TARGET_NAME="Widgies" EXPLICIT_BUILD_TARGET_NAME="all">
+      <method v="2">
+        <option name="RunConfigurationTask" enabled="true" run_configuration_name="Make" run_configuration_type="ShConfigurationType" />
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+        <option name="CMake.Explicit.Target" predefinedTargetName="SplashScreen" />
+      </method>
+    </configuration>
+    <configuration name="gtest" type="CMakeRunConfiguration" factoryName="Application" folderName="GTest" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Widgies" TARGET_NAME="gtest" CONFIG_NAME="Debug">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="gtest_main" type="CMakeRunConfiguration" factoryName="Application" folderName="GTest" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Widgies" TARGET_NAME="gtest_main" CONFIG_NAME="Debug">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Make" type="ShConfigurationType">
+      <option name="SCRIPT_TEXT" value="make" />
+      <option name="INDEPENDENT_SCRIPT_PATH" value="true" />
+      <option name="SCRIPT_PATH" value="" />
+      <option name="SCRIPT_OPTIONS" value="" />
+      <option name="INDEPENDENT_SCRIPT_WORKING_DIRECTORY" value="true" />
+      <option name="SCRIPT_WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="INDEPENDENT_INTERPRETER_PATH" value="true" />
+      <option name="INTERPRETER_PATH" value="/bin/zsh" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="EXECUTE_IN_TERMINAL" value="true" />
+      <option name="EXECUTE_SCRIPT_FILE" value="false" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <list>
+      <item itemvalue="CMake Application.Benchmarks" />
+      <item itemvalue="CMake Application.Inflate" />
+      <item itemvalue="CMake Application.MemLeakTest" />
+      <item itemvalue="CMake Application.PolygonSamples" />
+      <item itemvalue="CMake Application.RandomClipping" />
+      <item itemvalue="CMake Application.RectClipping" />
+      <item itemvalue="CMake Application.SimpleClipping" />
+      <item itemvalue="CMake Application.Triangulation" />
+      <item itemvalue="CMake Application.UnionClipping" />
+      <item itemvalue="CMake Application.UsingZ" />
+      <item itemvalue="CMake Application.VariableOffset" />
+      <item itemvalue="CMake Application.gtest" />
+      <item itemvalue="CMake Application.gtest_main" />
+      <item itemvalue="CMake Application.Clipper2" />
+      <item itemvalue="CMake Application.Clipper2utils" />
+      <item itemvalue="CMake Application.Clipper2Z" />
+      <item itemvalue="CMake Application.Clipper2Zutils" />
+      <item itemvalue="CMake Application.SplashScreen" />
+      <item itemvalue="CMake Application.Widgies" />
+      <item itemvalue="Google Test.ClipperTests" />
+      <item itemvalue="Google Test.ClipperTestsZ" />
+      <item itemvalue="Shell Script.Make" />
+    </list>
+  </component>
+  <component name="SelectedDebugProfileService"><![CDATA[{
+  "profileIdByStamp": [
+    {
+      "first": {
+        "##RUN_CONFIGURATION##": "CMake Application.Widgies",
+        "cmake": null
+      },
+      "second": "1b8c67a4-d9d4-40fd-9f8d-56d77ca55b5a"
+    }
+  ],
+  "modificationCount": 7
+}]]></component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="ba91896d-a60a-4fc9-be60-20c6ba11f108" name="Changes" comment="" />
+      <created>1762798810883</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1762798810883</updated>
+      <workItem from="1762798813931" duration="34595000" />
+      <workItem from="1763150502358" duration="9000" />
+      <workItem from="1763150714868" duration="14000" />
+      <workItem from="1763201086574" duration="14623000" />
+      <workItem from="1763239828205" duration="409000" />
+      <workItem from="1763303372151" duration="169000" />
+      <workItem from="1763567373939" duration="15494000" />
+      <workItem from="1764425973755" duration="783000" />
+      <workItem from="1764427384456" duration="5267000" />
+      <workItem from="1764516900419" duration="327000" />
+      <workItem from="1764777861425" duration="777000" />
+      <workItem from="1764947949712" duration="184000" />
+      <workItem from="1764949151542" duration="11000" />
+      <workItem from="1765032591447" duration="12000" />
+      <workItem from="1766570125153" duration="769000" />
+      <workItem from="1770648805515" duration="1145000" />
+      <workItem from="1772440315582" duration="371000" />
+      <workItem from="1772703516663" duration="2902000" />
+      <workItem from="1785141752739" duration="21950000" />
+      <workItem from="1785242870365" duration="217000" />
+      <workItem from="1785243090220" duration="106000" />
+      <workItem from="1785243197717" duration="155000" />
+      <workItem from="1785243361533" duration="1027000" />
+      <workItem from="1785244399476" duration="5086000" />
+      <workItem from="1785318392720" duration="18918000" />
+      <workItem from="1785436118141" duration="7478000" />
+      <workItem from="1785492039271" duration="947000" />
+      <workItem from="1785576000193" duration="1069000" />
+      <workItem from="1785577084709" duration="6000" />
+      <workItem from="1785666799047" duration="8144000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VCPKGProject">
+    <isAutomaticCheckingOnLaunch value="false" />
+    <isAutomaticFoundErrors value="true" />
+    <isAutomaticReloadCMake value="true" />
+    <isAutomaticBootstrapAfterUpdate value="false" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+</project>

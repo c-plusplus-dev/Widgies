@@ -1,0 +1,20 @@
+name = "Calender"
+headers = ["GumExtension.hpp"]
+sources = ["Calender.cpp"]
+frameworks = []
+
+[functions.getToday]
+params = []
+return = "int"
+
+[functions.getMonth]
+params = []
+return = "int"
+
+[functions.getYear]
+params = []
+return = "int"
+
+[functions.getMonthOffset]
+params = []
+return = "int"
