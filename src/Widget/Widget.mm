@@ -675,6 +675,7 @@ void Widget::startDisplayLink(double frameInterval, Font font) {
                 widget->frameQueued = false;
                 if (!success) {
                     widget->displayRunning = false;
+                    widget->stopExecutable();
                     return;
                 }
 
