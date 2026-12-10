@@ -50,7 +50,42 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ba91896d-a60a-4fc9-be60-20c6ba11f108" name="Changes" comment="" />
+    <list default="true" id="ba91896d-a60a-4fc9-be60-20c6ba11f108" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/WidgiesSDK/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/WidgiesSDK/.idea/WidgiesSDK.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/WidgiesSDK/.idea/editor.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/WidgiesSDK/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/WidgiesSDK/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/WidgiesSDK/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/WidgiesSDK/CMakeLists.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/WidgiesSDK/include/WidgiesSDK/Color.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/WidgiesSDK/include/WidgiesSDK/Config.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/WidgiesSDK/include/WidgiesSDK/Renderer.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/WidgiesSDK/include/WidgiesSDK/WidgiesSDK.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/WidgiesSDK/src/Renderer.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/WidgiesSDK/src/WidgiesSDK.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/saved/CpuMonitor/manifest.toml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/widgets/CpuMonitor/src/main.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/editor.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/editor.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dist/Widgies.app/Contents/MacOS/Widgies" beforeDir="false" afterPath="$PROJECT_DIR$/dist/Widgies.app/Contents/MacOS/Widgies" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/extensions/CpuMonitor/extension.toml" beforeDir="false" afterPath="$PROJECT_DIR$/extensions/CpuMonitor/extension.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.mm" beforeDir="false" afterPath="$PROJECT_DIR$/main.mm" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/widgets/Calender/manifest.toml" beforeDir="false" afterPath="$PROJECT_DIR$/saved/Calender/manifest.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/widgets/Calender/src/main.gum" beforeDir="false" afterPath="$PROJECT_DIR$/saved/Calender/src/main.gum" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/widgets/Clock/manifest.toml" beforeDir="false" afterPath="$PROJECT_DIR$/saved/Clock/manifest.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/widgets/Clock/src/main.gum" beforeDir="false" afterPath="$PROJECT_DIR$/saved/Clock/src/main.gum" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/widgets/CpuMonitor/manifest.toml" beforeDir="false" afterPath="$PROJECT_DIR$/widgets/CpuMonitor/manifest.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/widgets/CpuMonitor/src/main.gum" beforeDir="false" afterPath="$PROJECT_DIR$/saved/CpuMonitor/src/main.gum" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/widgets/ImageView/manifest.toml" beforeDir="false" afterPath="$PROJECT_DIR$/saved/ImageView/manifest.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/widgets/ImageView/resources/ProfilePicture.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/saved/ImageView/resources/ProfilePicture.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/widgets/ImageView/resources/Sequoia.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/saved/ImageView/resources/Sequoia.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/widgets/ImageView/resources/sequoia.png" beforeDir="false" afterPath="$PROJECT_DIR$/saved/ImageView/resources/sequoia.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/widgets/ImageView/src/main.gum" beforeDir="false" afterPath="$PROJECT_DIR$/saved/ImageView/src/main.gum" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/widgets/RamMonitor/manifest.toml" beforeDir="false" afterPath="$PROJECT_DIR$/saved/RamMonitor/manifest.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/widgets/RamMonitor/src/main.gum" beforeDir="false" afterPath="$PROJECT_DIR$/saved/RamMonitor/src/main.gum" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -66,8 +101,15 @@
     <option name="cachedIndexableFilesCount" value="552" />
   </component>
   <component name="ExecutionTargetManager" SELECTED_TARGET="CMakeBuildProfile:Debug" />
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="CMakeLists.txt" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/third_party/Clipper2" />
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
     <option name="ROOT_SYNC" value="SYNC" />
   </component>
   <component name="HighlightingSettingsPerFile">
@@ -82,61 +124,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.6746656805951723" />
-      <entry key="MS500" value="3.190062862580636" />
-      <entry key="S2" value="4.647554010863165" />
-      <entry key="S5" value="7.049707549179435" />
-      <entry key="S10" value="9.166951344728307" />
-      <entry key="S30" value="11.734599015621336" />
-      <entry key="S60" value="14.911270376885899" />
-      <entry key="M2" value="23.732638217789404" />
-      <entry key="M5" value="45.49974116011551" />
-      <entry key="M10" value="62.35184286471369" />
-      <entry key="M15" value="70.19352768661712" />
-      <entry key="M30" value="80.87357911995498" />
-      <entry key="H1" value="95.49413944710571" />
-      <entry key="H2" value="121.46231600361683" />
-      <entry key="H4" value="151.78294060070016" />
-      <entry key="D1" value="320.97761180689866" />
-      <entry key="W1" value="1079.5418063611437" />
+      <entry key="MS100" value="1.0222777182510325" />
+      <entry key="MS500" value="1.8726582314013864" />
+      <entry key="S2" value="6.354248541604753" />
+      <entry key="S5" value="11.388901056164126" />
+      <entry key="S10" value="14.819405425441648" />
+      <entry key="S30" value="20.973399742501055" />
+      <entry key="S60" value="31.538991011034053" />
+      <entry key="M2" value="50.34649762512301" />
+      <entry key="M5" value="80.46314849917724" />
+      <entry key="M10" value="102.61602093042389" />
+      <entry key="M15" value="114.43824058600366" />
+      <entry key="M30" value="137.86711317946956" />
+      <entry key="H1" value="174.81602567025422" />
+      <entry key="H2" value="226.098592689099" />
+      <entry key="H4" value="281.44666656772796" />
+      <entry key="D1" value="484.62680758791106" />
+      <entry key="W1" value="1253.2847087337718" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="0.0" />
-      <entry key="S60" value="0.0" />
-      <entry key="M2" value="0.0" />
-      <entry key="M5" value="3.411452569891008E-155" />
-      <entry key="M10" value="1.5799978587385815E-77" />
-      <entry key="M15" value="1.2854544397232293E-51" />
-      <entry key="M30" value="1.0668329593043415E-25" />
-      <entry key="H1" value="9.782479913345155E-13" />
-      <entry key="H2" value="2.978678531140345E-6" />
-      <entry key="H4" value="0.005283506804090208" />
-      <entry key="D1" value="4.682461341117395" />
-      <entry key="W1" value="26.188083377866604" />
+      <entry key="MS100" value="1.2616626160583415E-65" />
+      <entry key="MS500" value="1.047583992296591E-13" />
+      <entry key="S2" value="5.881794735201358E-4" />
+      <entry key="S5" value="0.07410926178149825" />
+      <entry key="S10" value="0.5251629908416022" />
+      <entry key="S30" value="2.9021688510642374" />
+      <entry key="S60" value="5.880066314330958" />
+      <entry key="M2" value="10.09803445827349" />
+      <entry key="M5" value="16.223085243065523" />
+      <entry key="M10" value="19.844896755398416" />
+      <entry key="M15" value="21.37104574384139" />
+      <entry key="M30" value="23.188677021137696" />
+      <entry key="H1" value="24.354824863370943" />
+      <entry key="H2" value="25.08737835377804" />
+      <entry key="H4" value="25.519381051126267" />
+      <entry key="D1" value="30.361395983532635" />
+      <entry key="W1" value="51.98319345857365" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.6404352943410963" />
-      <entry key="MS500" value="3.1760441591421684" />
-      <entry key="S2" value="4.6419107724966455" />
-      <entry key="S5" value="7.046023453464741" />
-      <entry key="S10" value="9.164465095854883" />
-      <entry key="S30" value="11.733052552688184" />
-      <entry key="S60" value="14.909061129690235" />
-      <entry key="M2" value="23.729924082102663" />
-      <entry key="M5" value="45.49744172662091" />
-      <entry key="M10" value="62.350239590323724" />
-      <entry key="M15" value="70.19220887672031" />
-      <entry key="M30" value="80.87244738631105" />
-      <entry key="H1" value="95.49317002119777" />
-      <entry key="H2" value="121.4616143985236" />
-      <entry key="H4" value="151.78777922244112" />
-      <entry key="D1" value="325.6595875136505" />
-      <entry key="W1" value="1105.7295887350022" />
+      <entry key="MS100" value="0.9934416842991043" />
+      <entry key="MS500" value="1.8579493066636705" />
+      <entry key="S2" value="6.303493154860282" />
+      <entry key="S5" value="11.301046797980392" />
+      <entry key="S10" value="15.144368181159274" />
+      <entry key="S30" value="23.669993598620117" />
+      <entry key="S60" value="37.21923735353979" />
+      <entry key="M2" value="60.26980874948145" />
+      <entry key="M5" value="96.5733827084155" />
+      <entry key="M10" value="122.39226770706952" />
+      <entry key="M15" value="135.7600854621039" />
+      <entry key="M30" value="161.02887322051865" />
+      <entry key="H1" value="199.15627217372878" />
+      <entry key="H2" value="251.17811041808812" />
+      <entry key="H4" value="306.9618733249381" />
+      <entry key="D1" value="514.9870833719066" />
+      <entry key="W1" value="1305.2675087800224" />
     </decayedShown>
   </component>
   <component name="ProjectApplicationVersion">
@@ -149,6 +191,9 @@
   &quot;associatedIndex&quot;: 6
 }</component>
   <component name="ProjectId" id="35IXxT51IKYTh0m8JyGM9xNktQJ" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectStatusUIService">{
   &quot;uiKindId&quot;: &quot;Widget&quot;
 }</component>
@@ -171,6 +216,7 @@
     "RunOnceActivity.readMode.enableVisualFormatting": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "RunOnceActivity.west.config.association.type.startup.service": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "SHELLCHECK.PATH": "/Users/ayaan/Library/Application Support/JetBrains/CLion2026.2/plugins/Shell Script/shellcheck",
     "Shell Script.Make.executor": "Run",
     "cf.first.check.clang-format": "false",
@@ -180,7 +226,7 @@
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "git-widget-placeholder": "main",
     "junie.onboarding.icon.badge.shown": "true",
-    "last_opened_file_path": "/Users/ayaan/CLionProjects/Widgies/widgets/ImageView/resources",
+    "last_opened_file_path": "/Users/ayaan/CLionProjects/Widgies/widgets",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
@@ -196,25 +242,21 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/widgets" />
       <recent name="$PROJECT_DIR$/widgets/ImageView/resources" />
       <recent name="$PROJECT_DIR$/dist/Widgies.app/Contents/Resources" />
       <recent name="$PROJECT_DIR$/extensions" />
       <recent name="$PROJECT_DIR$/widgets/Calender" />
-      <recent name="$PROJECT_DIR$/assets" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/WidgiesSDK/include/WidgiesSDK" />
+      <recent name="$PROJECT_DIR$/saved" />
       <recent name="$PROJECT_DIR$/widgets/ImageView/resources" />
       <recent name="$PROJECT_DIR$/extensions/Clock" />
       <recent name="$PROJECT_DIR$/src/Render" />
-      <recent name="$PROJECT_DIR$/assets" />
     </key>
   </component>
   <component name="RunManager" selected="CMake Application.Widgies">
-    <configuration default="true" type="CLionExternalRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
-      <method v="2">
-        <option name="CLION.EXTERNAL.BUILD" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="ClipperTests" type="CMakeGoogleTestRunConfigurationType" factoryName="Google Test" folderName="Tests" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Widgies" TARGET_NAME="ClipperTests" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="Widgies" RUN_TARGET_NAME="ClipperTests" TEST_MODE="SUITE_TEST">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
@@ -314,6 +356,11 @@
         <option name="CMake.Explicit.Target" predefinedTargetName="SplashScreen" />
       </method>
     </configuration>
+    <configuration default="true" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="gtest" type="CMakeRunConfiguration" factoryName="Application" folderName="GTest" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Widgies" TARGET_NAME="gtest" CONFIG_NAME="Debug">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
@@ -369,12 +416,19 @@
     {
       "first": {
         "##RUN_CONFIGURATION##": "CMake Application.Widgies",
+        "cmake": "CMakeBuildProfile:Debug"
+      },
+      "second": "1b8c67a4-d9d4-40fd-9f8d-56d77ca55b5a"
+    },
+    {
+      "first": {
+        "##RUN_CONFIGURATION##": "CMake Application.Widgies",
         "cmake": null
       },
       "second": "1b8c67a4-d9d4-40fd-9f8d-56d77ca55b5a"
     }
   ],
-  "modificationCount": 7
+  "modificationCount": 11
 }]]></component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">

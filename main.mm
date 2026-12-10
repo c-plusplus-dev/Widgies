@@ -407,7 +407,7 @@ int main(int argc, const char* argv[]) {
         double fraction = static_cast<double>(compiled+1) / static_cast<double>(std::max<size_t>(1, widgetDirs.size()));
 
         auto widget = std::make_unique<Widget>();
-        widget->setDraw(dir / "src" / "main.gum");
+        widget->setDraw(dir / "src" / "main.cpp");
         widget->setMainDirectory(dir);
         if (!widget->build(gum)) {
             splash.stop();
