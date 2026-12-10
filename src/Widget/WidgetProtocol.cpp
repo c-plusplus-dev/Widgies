@@ -6,6 +6,7 @@
 #include <cmath>
 #include <cstring>
 #include <limits>
+#include <poll.h>
 #include <unistd.h>
 #include <utility>
 
@@ -303,6 +304,24 @@ bool sendInitialize(int fd, float width, float height, std::string& error) {
 }
 
 bool receiveReady(int fd, std::string& error) {
+    pollfd descriptor{};
+    descriptor.fd = fd;
+    descriptor.events = POLLIN;
+
+    int result = 0;
+    do {
+        result = ::poll(&descriptor, 1, 10000);
+    } while (result < 0 && errno == EINTR);
+
+    if (result == 0) {
+        error = "Timed out waiting for the widget's Ready message.";
+        return false;
+    }
+    if (result < 0) {
+        error = std::string("IPC handshake poll failed: ") + std::strerror(errno);
+        return false;
+    }
+
     return expectEmptyMessage(fd, MessageType::Ready, error);
 }
 
