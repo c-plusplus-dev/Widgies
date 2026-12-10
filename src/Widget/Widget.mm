@@ -863,7 +863,7 @@ bool Widget::startSDKExecutable() {
 
     addAction(::posix_spawn_file_actions_addchdir_np(&actions, mainDirectory.c_str()));
 
-    const std::string executableArgument = executable.filename().string();
+    const std::string executableArgument = executable.string();
     char* childArguments[] = {
         const_cast<char*>(executableArgument.c_str()),
         nullptr
