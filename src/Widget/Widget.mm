@@ -12,12 +12,15 @@
 #include <iostream>
 #include <limits>
 #include <optional>
+#include <spawn.h>
 #include <sstream>
 #include <sys/wait.h>
 #include <thread>
 #include <unistd.h>
 
 #import <Cocoa/Cocoa.h>
+
+extern "C" char **environ;
 
 namespace {
 
@@ -36,6 +39,25 @@ bool makeCloseOnExecPipe(int descriptors[2]) {
     descriptors[1] = -1;
     if (::pipe(descriptors) != 0)
         return false;
+
+    // Keep every child pipe descriptor above stdin/stdout/stderr so the
+    // spawn dup2 actions cannot accidentally close a newly installed stream.
+    for (int index = 0; index < 2; ++index) {
+        if (descriptors[index] < 3) {
+            const int replacement = ::fcntl(descriptors[index], F_DUPFD_CLOEXEC, 3);
+            if (replacement < 0) {
+                const int savedError = errno;
+                ::close(descriptors[0]);
+                ::close(descriptors[1]);
+                descriptors[0] = -1;
+                descriptors[1] = -1;
+                errno = savedError;
+                return false;
+            }
+            ::close(descriptors[index]);
+            descriptors[index] = replacement;
+        }
+    }
 
     for (int fd : {descriptors[0], descriptors[1]}) {
         const int flags = ::fcntl(fd, F_GETFD);
@@ -812,28 +834,54 @@ bool Widget::startSDKExecutable() {
 
     std::signal(SIGPIPE, SIG_IGN);
 
-    pid = ::fork();
-    if (pid < 0) {
-        std::cerr << "Widgies: fork failed while launching SDK widget: "
-                  << std::strerror(errno) << '\n';
+    posix_spawn_file_actions_t actions;
+    int spawnError = ::posix_spawn_file_actions_init(&actions);
+    if (spawnError != 0) {
+        std::cerr << "Widgies: could not initialize SDK process actions: "
+                  << std::strerror(spawnError) << std::endl;
+        for (int fd : stdinPipe) ::close(fd);
+        for (int fd : stdoutPipe) ::close(fd);
+        return false;
+    }
+
+    auto addAction = [&](int result) {
+        if (result != 0 && spawnError == 0)
+            spawnError = result;
+    };
+
+    addAction(::posix_spawn_file_actions_adddup2(&actions, stdinPipe[0], STDIN_FILENO));
+    addAction(::posix_spawn_file_actions_adddup2(&actions, stdoutPipe[1], STDOUT_FILENO));
+
+    for (int fd : stdinPipe) {
+        if (fd != STDIN_FILENO && fd != STDOUT_FILENO)
+            addAction(::posix_spawn_file_actions_addclose(&actions, fd));
+    }
+    for (int fd : stdoutPipe) {
+        if (fd != STDIN_FILENO && fd != STDOUT_FILENO)
+            addAction(::posix_spawn_file_actions_addclose(&actions, fd));
+    }
+
+    addAction(::posix_spawn_file_actions_addchdir_np(&actions, mainDirectory.c_str()));
+
+    const std::string executableArgument = executable.filename().string();
+    char* childArguments[] = {
+        const_cast<char*>(executableArgument.c_str()),
+        nullptr
+    };
+
+    if (spawnError == 0) {
+        spawnError = ::posix_spawn(&pid, executable.c_str(), &actions, nullptr,
+                                   childArguments, environ);
+    }
+    ::posix_spawn_file_actions_destroy(&actions);
+
+    if (spawnError != 0) {
+        std::cerr << "Widgies: failed to spawn SDK widget " << executable
+                  << ": " << std::strerror(spawnError) << std::endl;
         for (int fd : stdinPipe) ::close(fd);
         for (int fd : stdoutPipe) ::close(fd);
         pid = -1;
         return false;
-    }
-
-    if (pid == 0) {
-        ::dup2(stdinPipe[0], STDIN_FILENO);
-        ::dup2(stdoutPipe[1], STDOUT_FILENO);
-        for (int fd : stdinPipe) ::close(fd);
-        for (int fd : stdoutPipe) ::close(fd);
-        ::chdir(mainDirectory.c_str());
-        const std::string executableString = executable.string();
-        const std::string executableName = executable.filename().string();
-        ::execl(executableString.c_str(), executableName.c_str(), nullptr);
-        ::dprintf(STDERR_FILENO, "Widgies: unable to launch SDK widget %s: %s\n",
-                  executableString.c_str(), std::strerror(errno));
-        _exit(127);
     }
 
     ::close(stdinPipe[0]);
