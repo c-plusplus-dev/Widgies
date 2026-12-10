@@ -249,7 +249,7 @@ fs::path Widget::sdkExecutablePath() const {
 bool Widget::build(const fs::path& gumCompiler) {
     auto& config = manifest();
     if (!config) {
-        std::cerr << "Widgies: invalid manifest: " << mainDirectory / "manifest.toml" << '\\n';
+        std::cerr << "Widgies: invalid manifest: " << (mainDirectory / "manifest.toml") << std::endl;
         return false;
     }
     const auto executable = config["build"]["executable"].value<std::string>();
