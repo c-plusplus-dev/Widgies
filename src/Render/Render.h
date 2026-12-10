@@ -1,7 +1,9 @@
 #ifndef WIDGIES_RENDER_H
 #define WIDGIES_RENDER_H
 
+#include <cstdint>
 #include <string>
+#include <vector>
 #include <CoreGraphics/CoreGraphics.h>
 
 typedef enum OBJTYPE {
@@ -9,7 +11,8 @@ typedef enum OBJTYPE {
     OBJTYPE_TEXT,
     OBJTYPE_LINE,
     OBJTYPE_CIRCLE,
-    OBJTYPE_IMAGE
+    OBJTYPE_IMAGE,
+    OBJTYPE_OUTLINE_RECT
 } OBJTYPE;
 
 typedef void* MyView;
@@ -26,6 +29,12 @@ struct ColorRect {
     CGRect rect{};
     Color color {0, 0, 0};
     bool squircle = false;
+};
+
+struct OutlineRect {
+    CGRect rect{};
+    Color color {0, 0, 0};
+    CGFloat thickness = 1.0;
 };
 
 struct Text {
@@ -48,7 +57,7 @@ struct Circle {
     CGPoint center{};
     CGFloat radius{};
     Color color {0, 0, 255};
-    bool filled = true; // if false → just stroke
+    bool filled = true;
     CGFloat thickness = 1.0;
 };
 
@@ -58,24 +67,40 @@ struct Image {
     bool squircle = false;
 };
 
+enum class ViewInputType : std::uint16_t {
+    Key = 1,
+    MouseMove = 2,
+    MouseButton = 3,
+    MouseScroll = 4,
+    Focus = 5
+};
+
+struct ViewInputEvent {
+    ViewInputType type{};
+    std::uint32_t keyCode{};
+    bool pressed{};
+    bool repeat{};
+    std::uint8_t button{};
+    float x{};
+    float y{};
+    float deltaX{};
+    float deltaY{};
+    bool focused{};
+};
+
 MyView createView(CGRect frame);
 void addRectToDraw(MyView view, ColorRect rect);
+void addOutlineRectToDraw(MyView view, OutlineRect rect);
 void addTextToDraw(MyView view, Text text);
 void addLineToDraw(MyView view, Line line);
 void addCircleToDraw(MyView view, Circle circle);
 void addImageToDraw(MyView view, Image image);
+std::vector<ViewInputEvent> takeInputEvents(MyView view);
 
-// Called continuously while a widget's window is being dragged. Given
-// the window's proposed new origin (Cocoa's native bottom-left-origin
-// screen coordinates) and the current event's modifier flags (NSEvent's
-// modifierFlags, e.g. check bit (1 << 17) / NSEventModifierFlagShift),
-// returns the origin the window should actually be moved to -- an
-// identity passthrough for now, but this is where resistance/snapping
-// will hook in later. Also, it's the right place to keep the widget's own x/y
-// in sync with the drag as it happens.
 typedef CGPoint (*DragCallback)(MyView view, CGPoint proposedOrigin, unsigned long modifierFlags);
 void setDragCallback(DragCallback callback);
 
 Font LoadFontFromFile(std::string &filePath, CGFloat fontSize);
+Font FontWithSize(Font baseFont, CGFloat fontSize);
 
 #endif // WIDGIES_RENDER_H

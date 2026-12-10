@@ -1,6 +1,6 @@
 # WidgiesSDK
 
-Standalone C++20 SDK for writing persistent Widgies widget processes. This directory builds independently and is not integrated into the Widgies host application.
+Standalone C++20 SDK for writing persistent Widgies widget processes. The SDK builds independently from the Widgies application.
 
 ## Requirements
 
@@ -12,7 +12,7 @@ Standalone C++20 SDK for writing persistent Widgies widget processes. This direc
     cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
     cmake --build build
 
-The default build also creates WidgiesSDKExample. It expects to be launched by a host that speaks the protocol on stdin/stdout.
+The default build also creates WidgiesSDKExample. It expects to be launched by the Widgies host, which supplies the binary protocol over stdin/stdout.
 
 ## Install
 
@@ -41,24 +41,45 @@ A separate widget project can then use:
         });
     }
 
-The callback executes once per frame requested by the host. The process remains alive between callbacks, so normal C++ objects retain their state. The host owns scheduling; targetFrameMS is a host-side manifest setting.
+The callback executes once per frame requested by the host. The process remains alive between callbacks, so normal C++ objects retain their state. The host owns frame scheduling; targetFrameMS is a host-side manifest setting.
+
+## Widget manifest
+
+The Widgies host looks for a prebuilt executable at build/<executable>, relative to the widget directory:
+
+    [widget]
+    name = "MyWidget"
+    id = "io.example.mywidget"
+    version = "1.0.0"
+    width = 240
+    height = 100
+
+    [build]
+    executable = "MyWidget"
+
+    [runtime]
+    targetFrameMS = 1000
+
+width and height are optional. When both are provided, they define the widget's logical size. Otherwise, the host starts with a 220 by 100 point provisional size and derives a content size from the initial frame. Specifying a size is recommended for widgets whose layout depends on widget.width() or widget.height().
+
+Older Gum widget manifests with a top-level targetFrameMS remain supported.
 
 ## API
 
 - Widget::dt(): elapsed seconds supplied for this frame.
 - Widget::width() / height(): current logical widget dimensions.
 - Widget::frameNumber(): zero-based callback number.
-- Widget::events(): input events for this frame.
+- Widget::events(): input events delivered with the current frame.
 - Widget::renderer(): drawing-command recorder.
 
-Renderer operations: clear, fillRect, drawRect, drawLine, fillCircle, drawCircle, drawText.
+Renderer operations: clear, fillRect, drawRect, drawLine, fillCircle, drawCircle, and drawText.
 
 Commands are batched into one FrameResult message and cleared before the next callback. Commands are emitted in call order.
 
 ## IPC
 
-See PROTOCOL.md for the byte-level contract. stdout is reserved for protocol bytes. Diagnostics belong on stderr.
+See PROTOCOL.md for the byte-level contract. stdout is reserved exclusively for protocol bytes. Write diagnostics to stderr. Do not print debug text to stdout from a widget.
 
-## Deliberate boundaries
+## Boundaries
 
-This SDK implements only the widget-side process protocol and drawing-command API. It does not launch processes, create windows, render graphics, parse manifests, or modify the Widgies host. Host integration is a separate project.
+The SDK implements the widget-side process protocol and drawing-command API. It does not create host windows or perform host rendering. Those responsibilities live in the Widgies application.

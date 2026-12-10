@@ -1,16 +1,92 @@
-//
-// Created by Ayaan Banday on 2025-11-15.
-//
-
 #include "Widget.h"
+
 #include <Helpers.h>
-#include <cstdio>
+#include <algorithm>
+#include <cerrno>
+#include <csignal>
+#include <cmath>
+#include <cstring>
+#include <fstream>
 #include <iostream>
 #include <limits>
-#include <algorithm>
-#include <fstream>
+#include <optional>
 #include <sstream>
+#include <sys/wait.h>
+#include <thread>
+#include <unistd.h>
+
 #import <Cocoa/Cocoa.h>
+
+namespace {
+
+constexpr double DefaultWidgetWidth = 220.0;
+constexpr double DefaultWidgetHeight = 100.0;
+
+bool hasParentTraversal(const fs::path& path) {
+    for (const auto& part : path) {
+        if (part == "..") return true;
+    }
+    return false;
+}
+
+template <typename NodeView>
+std::optional<double> optionalTomlNumber(const NodeView& node) {
+    if (const auto value = node.value<double>()) return *value;
+    if (const auto value = node.value<std::int64_t>()) return static_cast<double>(*value);
+    return std::nullopt;
+}
+
+void expandBounds(const WidgetIPC::DrawCommand& command,
+                  double& maxX, double& maxY,
+                  double fallbackWidth, double fallbackHeight) {
+    switch (command.type) {
+        case WidgetIPC::DrawType::Clear:
+            maxX = std::max(maxX, fallbackWidth);
+            maxY = std::max(maxY, fallbackHeight);
+            break;
+        case WidgetIPC::DrawType::FillRect:
+        case WidgetIPC::DrawType::DrawRect:
+            maxX = std::max(maxX, static_cast<double>(command.x + command.width));
+            maxY = std::max(maxY, static_cast<double>(command.y + command.height));
+            break;
+        case WidgetIPC::DrawType::DrawLine:
+            maxX = std::max({maxX, static_cast<double>(command.x), static_cast<double>(command.x2)});
+            maxY = std::max({maxY, static_cast<double>(command.y), static_cast<double>(command.y2)});
+            break;
+        case WidgetIPC::DrawType::FillCircle:
+        case WidgetIPC::DrawType::DrawCircle:
+            maxX = std::max(maxX, static_cast<double>(command.x + command.value));
+            maxY = std::max(maxY, static_cast<double>(command.y + command.value));
+            break;
+        case WidgetIPC::DrawType::DrawText:
+            maxX = std::max(maxX, static_cast<double>(command.x)
+                + static_cast<double>(command.text.size()) * command.value * 0.62);
+            maxY = std::max(maxY, static_cast<double>(command.y + command.value * 1.4F));
+            break;
+    }
+}
+
+std::vector<WidgetIPC::InputEvent> convertInputEvents(const std::vector<ViewInputEvent>& input) {
+    std::vector<WidgetIPC::InputEvent> result;
+    result.reserve(input.size());
+    for (const auto& event : input) {
+        WidgetIPC::InputEvent converted{};
+        converted.type = static_cast<WidgetIPC::InputType>(event.type);
+        converted.keyCode = event.keyCode;
+        converted.pressed = event.pressed;
+        converted.repeat = event.repeat;
+        converted.button = event.button;
+        converted.x = event.x;
+        converted.y = event.y;
+        converted.deltaX = event.deltaX;
+        converted.deltaY = event.deltaY;
+        converted.focused = event.focused;
+        result.push_back(converted);
+    }
+    return result;
+}
+
+} // namespace
 
 Widget::Widget() = default;
 
@@ -19,7 +95,6 @@ Widget::~Widget() {
     stopExecutable();
     saveManifest();
 }
-
 
 Widget::Widget(Widget&& other) noexcept
     : pathToWidget(std::move(other.pathToWidget)),
@@ -30,34 +105,78 @@ Widget::Widget(Widget&& other) noexcept
       height(other.height),
       window(std::move(other.window)),
       displayTimer(other.displayTimer),
-      displayRunning(other.displayRunning.load())
-{
+      displayQueue(other.displayQueue),
+      displayRunning(other.displayRunning.load()),
+      frameQueued(other.frameQueued.load()),
+      running(other.running),
+      usesSDKProtocol(other.usesSDKProtocol),
+      hasInitialFrame(other.hasInitialFrame),
+      toEXE(other.toEXE),
+      fromEXE(other.fromEXE),
+      ipcInput(other.ipcInput),
+      ipcOutput(other.ipcOutput),
+      pid(other.pid),
+      lastFrameTime(other.lastFrameTime),
+      initialFrame(std::move(other.initialFrame)),
+      _manifest(std::move(other._manifest)),
+      computedManifest(other.computedManifest) {
     other.displayTimer = nullptr;
+    other.displayQueue = nullptr;
     other.displayRunning = false;
+    other.frameQueued = false;
+    other.running = false;
+    other.toEXE = nullptr;
+    other.fromEXE = nullptr;
+    other.ipcInput = -1;
+    other.ipcOutput = -1;
+    other.pid = -1;
+    other.hasInitialFrame = false;
 }
-
 
 Widget& Widget::operator=(Widget&& other) noexcept {
     if (this != &other) {
         stopDisplayLink();
+        stopExecutable();
+        saveManifest();
 
         pathToWidget = std::move(other.pathToWidget);
         mainDirectory = std::move(other.mainDirectory);
-
         x = other.x;
         y = other.y;
         width = other.width;
         height = other.height;
-
         window = std::move(other.window);
 
         displayTimer = other.displayTimer;
+        displayQueue = other.displayQueue;
         displayRunning = other.displayRunning.load();
+        frameQueued = other.frameQueued.load();
+        running = other.running;
+        usesSDKProtocol = other.usesSDKProtocol;
+        hasInitialFrame = other.hasInitialFrame;
+        toEXE = other.toEXE;
+        fromEXE = other.fromEXE;
+        ipcInput = other.ipcInput;
+        ipcOutput = other.ipcOutput;
+        pid = other.pid;
+        lastFrameTime = other.lastFrameTime;
+        initialFrame = std::move(other.initialFrame);
+        _manifest = std::move(other._manifest);
+        computedManifest = other.computedManifest;
 
         other.displayTimer = nullptr;
+        other.displayQueue = nullptr;
         other.displayRunning = false;
+        other.frameQueued = false;
+        other.running = false;
+        other.toEXE = nullptr;
+        other.fromEXE = nullptr;
+        other.ipcInput = -1;
+        other.ipcOutput = -1;
+        other.pid = -1;
+        other.hasInitialFrame = false;
+        other.computedManifest = false;
     }
-
     return *this;
 }
 
@@ -69,12 +188,56 @@ void Widget::setMainDirectory(const fs::path& mainDirectory_) {
     mainDirectory = mainDirectory_;
 }
 
-bool Widget::build(const fs::path &gumCompiler) const {
-    fs::path hashFile = mainDirectory / ".sourcehash";
-    fs::path binary = mainDirectory / "build" / "main";
-    fs::path widgetPacketHashFile = gumCompiler.parent_path() / ".widgetPacketHash";
-    std::string currentHash = computeSourceHash(pathToWidget);
-    std::string currentWidgetPacketHash = computeSourceHash(gumCompiler.parent_path() / "WidgetPacket.gum");
+fs::path Widget::sdkExecutablePath() const {
+    auto config = toml::parse_file((mainDirectory / "manifest.toml").string());
+    if (!config) return {};
+    const auto executable = config["build"]["executable"].value<std::string>();
+    if (!executable) return {};
+
+    const fs::path relative(*executable);
+    if (relative.empty() || relative.is_absolute() || hasParentTraversal(relative))
+        return {};
+
+    return fs::absolute(mainDirectory / "build" / relative).lexically_normal();
+}
+
+bool Widget::build(const fs::path& gumCompiler) {
+    auto& config = manifest();
+    if (!config) {
+        std::cerr << "Widgies: invalid manifest: " << mainDirectory / "manifest.toml" << '\\n';
+        return false;
+    }
+    const auto executable = config["build"]["executable"].value<std::string>();
+
+    if (executable) {
+        usesSDKProtocol = true;
+        const fs::path relative(*executable);
+        if (relative.empty() || relative.is_absolute() || hasParentTraversal(relative)) {
+            std::cerr << "Widgies: invalid [build].executable path in "
+                      << (mainDirectory / "manifest.toml") << '\n';
+            return false;
+        }
+
+        const fs::path binary = (mainDirectory / "build" / relative).lexically_normal();
+        if (!fs::is_regular_file(binary)) {
+            std::cerr << "Widgies: widget executable does not exist: " << binary << '\n';
+            return false;
+        }
+        if (::access(binary.c_str(), X_OK) != 0) {
+            std::cerr << "Widgies: widget executable is not executable: " << binary
+                      << " (" << std::strerror(errno) << ")\n";
+            return false;
+        }
+        return true;
+    }
+
+    usesSDKProtocol = false;
+
+    const fs::path hashFile = mainDirectory / ".sourcehash";
+    const fs::path binary = mainDirectory / "build" / "main";
+    const fs::path widgetPacketHashFile = gumCompiler.parent_path() / ".widgetPacketHash";
+    const std::string currentHash = computeSourceHash(pathToWidget);
+    const std::string currentWidgetPacketHash = computeSourceHash(gumCompiler.parent_path() / "WidgetPacket.gum");
 
     if (fs::exists(binary) && fs::exists(hashFile) && fs::exists(widgetPacketHashFile)) {
         std::ifstream in(hashFile);
@@ -84,16 +247,14 @@ bool Widget::build(const fs::path &gumCompiler) const {
         std::ifstream in2(widgetPacketHashFile);
         std::string widgetPacketStoredHash;
         in2 >> widgetPacketStoredHash;
-        if (storedHash == currentHash && widgetPacketStoredHash == currentWidgetPacketHash) {
-            return true; // nothing changed, skip the compile
-        }
+        if (storedHash == currentHash && widgetPacketStoredHash == currentWidgetPacketHash)
+            return true;
     }
 
-    if (!fs::exists(mainDirectory / "build")) {
-        fs::create_directory(mainDirectory / "build");
-    }
+    fs::create_directories(mainDirectory / "build");
 
-    std::string formatted = fmt(R"(cd "%s"; "%s" -c "%s" -o "%s" --cppoutput "%s")",
+    const std::string formatted = fmt(
+        R"(cd "%s"; "%s" -c "%s" -o "%s" --cppoutput "%s")",
         gumCompiler.parent_path().c_str(),
         gumCompiler.c_str(),
         pathToWidget.c_str(),
@@ -107,48 +268,129 @@ bool Widget::build(const fs::path &gumCompiler) const {
     }
 
     char buffer[4096];
-    while (fgets(buffer, sizeof(buffer), fp)) {
+    while (fgets(buffer, sizeof(buffer), fp))
         std::cout << buffer;
-    }
-    int status = pclose(fp);
+
+    const int status = pclose(fp);
     if (status == -1) {
         perror("pclose failed");
         return false;
     }
     if (WIFEXITED(status)) {
-        int exitCode = WEXITSTATUS(status);
-
-        if (exitCode == 0) {
+        if (WEXITSTATUS(status) == 0) {
             writeSourceHash(hashFile, pathToWidget);
             writeSourceHash(widgetPacketHashFile, gumCompiler.parent_path() / "WidgetPacket.gum");
             return true;
         }
         return false;
     }
-    if (WIFSIGNALED(status)) {
-        return false;
-    }
+    if (WIFSIGNALED(status)) return false;
+
     writeSourceHash(hashFile, pathToWidget);
     writeSourceHash(widgetPacketHashFile, gumCompiler.parent_path() / "WidgetPacket.gum");
     return true;
 }
 
-std::vector<std::string> Widget::execute() {
-    startExecutable();
+std::vector<std::string> Widget::executeLegacy() {
+    if (!startExecutable()) return {};
 
     std::vector<std::string> lines;
+    if (!writeToExecutable("RENDER\n")) return lines;
 
-    writeToExecutable("RENDER\n");
     char buffer[512];
     while (fgets(buffer, sizeof(buffer), fromEXE) != nullptr) {
         lines.emplace_back(buffer);
-        if (lines.back() == "END\n") { lines.pop_back(); break; };
+        if (lines.back() == "END\n") {
+            lines.pop_back();
+            break;
+        }
     }
-
     return lines;
 }
 
+bool Widget::executeFrame(WidgetIPC::FrameResult& frame,
+                          const std::vector<ViewInputEvent>& events) {
+    if (!usesSDKProtocol || !running || ipcInput < 0 || ipcOutput < 0)
+        return false;
+
+    const auto now = std::chrono::steady_clock::now();
+    float deltaTime = 0.0F;
+    if (lastFrameTime.time_since_epoch().count() != 0) {
+        deltaTime = std::chrono::duration<float>(now - lastFrameTime).count();
+        if (!std::isfinite(deltaTime) || deltaTime < 0.0F) deltaTime = 0.0F;
+    }
+    lastFrameTime = now;
+
+    const auto inputEvents = convertInputEvents(events);
+    std::string error;
+    if (!WidgetIPC::sendFrame(ipcInput, deltaTime,
+                              static_cast<float>(width), static_cast<float>(height),
+                              inputEvents, error)) {
+        std::cerr << "Widgies: failed to send frame to " << mainDirectory.filename()
+                  << ": " << error << '\n';
+        return false;
+    }
+    if (!WidgetIPC::receiveFrameResult(ipcOutput, frame, error)) {
+        std::cerr << "Widgies: failed to receive frame from " << mainDirectory.filename()
+                  << ": " << error << '\n';
+        return false;
+    }
+    return true;
+}
+
 void Widget::computeBounds() {
+    if (usesSDKProtocol) {
+        auto config = toml::parse_file((mainDirectory / "manifest.toml").string());
+        if (!config) {
+            width = DefaultWidgetWidth;
+            height = DefaultWidgetHeight;
+            return;
+        }
+        const auto configuredWidth = optionalTomlNumber(config["widget"]["width"]);
+        const auto configuredHeight = optionalTomlNumber(config["widget"]["height"]);
+        const bool fixedSize = configuredWidth.has_value() && configuredHeight.has_value();
+
+        width = fixedSize ? *configuredWidth : DefaultWidgetWidth;
+        height = fixedSize ? *configuredHeight : DefaultWidgetHeight;
+        if (!std::isfinite(width) || !std::isfinite(height)
+            || width <= 0.0 || height <= 0.0) {
+            std::cerr << "Widgies: widget dimensions in manifest must be positive finite values: "
+                      << mainDirectory << '\n';
+            width = DefaultWidgetWidth;
+            height = DefaultWidgetHeight;
+        }
+
+        if (!startExecutable()) {
+            width = DefaultWidgetWidth;
+            height = DefaultWidgetHeight;
+            return;
+        }
+
+        WidgetIPC::FrameResult frame;
+        if (!executeFrame(frame, {})) {
+            stopExecutable();
+            width = DefaultWidgetWidth;
+            height = DefaultWidgetHeight;
+            return;
+        }
+
+        initialFrame = std::move(frame);
+        hasInitialFrame = true;
+
+        if (!fixedSize) {
+            double maxX = 0.0;
+            double maxY = 0.0;
+            for (const auto& command : initialFrame.commands)
+                expandBounds(command, maxX, maxY, width, height);
+
+            if (maxX > 0.0) width = maxX;
+            if (maxY > 0.0) height = maxY;
+            width = std::max(1.0, width);
+            height = std::max(1.0, height);
+        }
+        return;
+    }
+
     double minX = std::numeric_limits<double>::max();
     double minY = std::numeric_limits<double>::max();
     double maxX = std::numeric_limits<double>::lowest();
@@ -161,37 +403,26 @@ void Widget::computeBounds() {
         maxY = std::max(maxY, py);
     };
 
-    for (const auto &line : execute()) {
-        std::vector<std::string> parts = split(line, '\x1F');
+    for (const auto& line : executeLegacy()) {
+        const std::vector<std::string> parts = split(line, '\x1F');
         if (parts.empty()) continue;
-        printf("%s\n", line.c_str());
 
-        if (parts[0] == "RECT") {
-            double rx = stof(parts[1]), ry = stof(parts[2]), rw = stof(parts[3]), rh = stof(parts[4]);
+        if (parts[0] == "RECT" && parts.size() >= 5) {
+            const double rx = std::stof(parts[1]), ry = std::stof(parts[2]);
+            const double rw = std::stof(parts[3]), rh = std::stof(parts[4]);
             expand(rx, ry);
             expand(rx + rw, ry + rh);
-        } else if (parts[0] == "LINE") {
-            expand(stof(parts[1]), stof(parts[2]));
-            expand(stof(parts[3]), stof(parts[4]));
-        } else if (parts[0] == "TEXT") {
-            // We don't measure string width here (that needs the actual
-            // font metrics, which we may not have loaded yet at this
-            // point). Text almost always sits on top of a background
-            // RECT anyway, so its origin is enough of a hint without
-            // pulling in font measurement this early.
-            expand(stof(parts[1]), stof(parts[2]));
-        } else if (parts[0] == "CIRCLE") {
-            float cx = stof(parts[1]);
-            float cy = stof(parts[2]);
-            float r = stof(parts[3]);
-
-            float lx = cx - r;
-            float ty = cy - r;
-            expand(lx, ty);
-
-            float rx = cx + r;
-            float by = cy + r;
-            expand(rx, by);
+        } else if (parts[0] == "LINE" && parts.size() >= 5) {
+            expand(std::stof(parts[1]), std::stof(parts[2]));
+            expand(std::stof(parts[3]), std::stof(parts[4]));
+        } else if (parts[0] == "TEXT" && parts.size() >= 3) {
+            expand(std::stof(parts[1]), std::stof(parts[2]));
+        } else if (parts[0] == "CIRCLE" && parts.size() >= 4) {
+            const float cx = std::stof(parts[1]);
+            const float cy = std::stof(parts[2]);
+            const float radius = std::stof(parts[3]);
+            expand(cx - radius, cy - radius);
+            expand(cx + radius, cy + radius);
         }
     }
 
@@ -202,11 +433,9 @@ void Widget::computeBounds() {
 }
 
 void Widget::createWindow(CGFloat screenHeight) {
-    // x/y/width/height are in a top-left screen origin; Cocoa windows use
-    // a bottom-left origin, so flip y here rather than making every other
-    // widget concern (rendering, future drag math) think in Cocoa's
-    // coordinate system.
-    CGRect frame = CGRectMake(x, screenHeight - y - height, width, height);
+    if (width <= 0.0) width = DefaultWidgetWidth;
+    if (height <= 0.0) height = DefaultWidgetHeight;
+    const CGRect frame = CGRectMake(x, screenHeight - y - height, width, height);
     window.create(frame);
 }
 
@@ -214,228 +443,474 @@ MyView Widget::view() const {
     return window.view();
 }
 
-void Widget::render(const std::vector<std::string>& lines, MyView view, Font font) const {
-    for (const auto &line : lines) {
-        std::vector<std::string> parts = split(line, '\x1F');
+void Widget::render(const std::vector<std::string>& lines, MyView targetView, Font font) const {
+    for (const auto& line : lines) {
+        const std::vector<std::string> parts = split(line, '\x1F');
         if (parts.empty()) continue;
 
-        if (parts[0] == "RECT") {
+        if (parts[0] == "RECT" && parts.size() >= 10) {
             ColorRect rect{
-                stof(parts[1]),
-                stof(parts[2]),
-                stof(parts[3]),
-                stof(parts[4]),
+                CGRectMake(std::stof(parts[1]), std::stof(parts[2]),
+                           std::stof(parts[3]), std::stof(parts[4])),
                 {
-                    static_cast<unsigned char>(stoi(parts[5])),
-                    static_cast<unsigned char>(stoi(parts[6])),
-                    static_cast<unsigned char>(stoi(parts[7])),
-                    static_cast<unsigned char>(stoi(parts[8]))
+                    static_cast<unsigned char>(std::stoi(parts[5])),
+                    static_cast<unsigned char>(std::stoi(parts[6])),
+                    static_cast<unsigned char>(std::stoi(parts[7])),
+                    static_cast<unsigned char>(std::stoi(parts[8]))
                 },
-                stoi(parts[9]) == 1
+                std::stoi(parts[9]) == 1
             };
-            addRectToDraw(view, rect);
-        } else if (parts[0] == "LINE") {
+            addRectToDraw(targetView, rect);
+        } else if (parts[0] == "LINE" && parts.size() >= 10) {
             Line line_{
-                stof(parts[1]),
-                stof(parts[2]),
-                stof(parts[3]),
-                stof(parts[4]),
+                {std::stof(parts[1]), std::stof(parts[2])},
+                {std::stof(parts[3]), std::stof(parts[4])},
                 {
-                    static_cast<unsigned char>(stoi(parts[6])),
-                    static_cast<unsigned char>(stoi(parts[7])),
-                    static_cast<unsigned char>(stoi(parts[8])),
-                    static_cast<unsigned char>(stoi(parts[9]))
+                    static_cast<unsigned char>(std::stoi(parts[6])),
+                    static_cast<unsigned char>(std::stoi(parts[7])),
+                    static_cast<unsigned char>(std::stoi(parts[8])),
+                    static_cast<unsigned char>(std::stoi(parts[9]))
                 },
-                stof(parts[5])
+                std::stof(parts[5])
             };
-            addLineToDraw(view, line_);
-        } else if (parts[0] == "TEXT") {
+            addLineToDraw(targetView, line_);
+        } else if (parts[0] == "TEXT" && parts.size() >= 9) {
             Text text{
                 parts[3],
                 {
-                    static_cast<unsigned char>(stoi(parts[4])),
-                    static_cast<unsigned char>(stoi(parts[5])),
-                    static_cast<unsigned char>(stoi(parts[6])),
-                    static_cast<unsigned char>(stoi(parts[7]))
+                    static_cast<unsigned char>(std::stoi(parts[4])),
+                    static_cast<unsigned char>(std::stoi(parts[5])),
+                    static_cast<unsigned char>(std::stoi(parts[6])),
+                    static_cast<unsigned char>(std::stoi(parts[7]))
                 },
-                stof(parts[1]),
-                stof(parts[2]),
+                {std::stof(parts[1]), std::stof(parts[2])},
                 font,
-                stoi(parts[8]) == 1
+                std::stoi(parts[8]) == 1
             };
-            addTextToDraw(view, text);
-        } else if (parts[0] == "CIRCLE") {
-            float cx = stof(parts[1]);
-            float cy = stof(parts[2]);
-            float r = stof(parts[3]);
+            addTextToDraw(targetView, text);
+        } else if (parts[0] == "CIRCLE" && parts.size() >= 8) {
             Circle circle{
-                {cx, cy},
-                r,
+                {std::stof(parts[1]), std::stof(parts[2])},
+                std::stof(parts[3]),
                 {
-                    static_cast<unsigned char>(stoi(parts[4])),
-                    static_cast<unsigned char>(stoi(parts[5])),
-                    static_cast<unsigned char>(stoi(parts[6])),
-                    static_cast<unsigned char>(stoi(parts[7]))
+                    static_cast<unsigned char>(std::stoi(parts[4])),
+                    static_cast<unsigned char>(std::stoi(parts[5])),
+                    static_cast<unsigned char>(std::stoi(parts[6])),
+                    static_cast<unsigned char>(std::stoi(parts[7]))
                 }
             };
-            addCircleToDraw(view, circle);
-        } else if (parts[0] == "IMAGE") {
-            fs::path imagePath = parts[1];
-            imagePath = mainDirectory / "resources" / imagePath; // in resources
+            addCircleToDraw(targetView, circle);
+        } else if (parts[0] == "IMAGE" && parts.size() >= 7) {
+            fs::path imagePath = mainDirectory / "resources" / parts[1];
             Image image{
-                imagePath,
-                stof(parts[2]),
-                stof(parts[3]),
-                stof(parts[4]),
-                stof(parts[5]),
-                stoi(parts[6]) == 1
+                imagePath.string(),
+                CGRectMake(std::stof(parts[2]), std::stof(parts[3]),
+                           std::stof(parts[4]), std::stof(parts[5])),
+                std::stoi(parts[6]) == 1
             };
-            addImageToDraw(view, image);
-        } else {
-            printf("%s", line.c_str());
+            addImageToDraw(targetView, image);
         }
     }
 }
 
-void Widget::render(MyView view, Font font) {
-    render(execute(), view, font);
+void Widget::render(const WidgetIPC::FrameResult& frame, MyView targetView, Font font) const {
+    for (const auto& command : frame.commands) {
+        switch (command.type) {
+            case WidgetIPC::DrawType::Clear: {
+                ColorRect rect{
+                    CGRectMake(0.0, 0.0, width, height),
+                    command.color,
+                    false
+                };
+                addRectToDraw(targetView, rect);
+                break;
+            }
+            case WidgetIPC::DrawType::FillRect: {
+                ColorRect rect{
+                    CGRectMake(command.x, command.y, command.width, command.height),
+                    command.color,
+                    false
+                };
+                addRectToDraw(targetView, rect);
+                break;
+            }
+            case WidgetIPC::DrawType::DrawRect: {
+                OutlineRect rect{
+                    CGRectMake(command.x, command.y, command.width, command.height),
+                    command.color,
+                    command.thickness
+                };
+                addOutlineRectToDraw(targetView, rect);
+                break;
+            }
+            case WidgetIPC::DrawType::DrawLine: {
+                Line line{
+                    {command.x, command.y},
+                    {command.x2, command.y2},
+                    command.color,
+                    command.thickness
+                };
+                addLineToDraw(targetView, line);
+                break;
+            }
+            case WidgetIPC::DrawType::FillCircle: {
+                Circle circle{
+                    {command.x, command.y},
+                    command.value,
+                    command.color,
+                    true,
+                    1.0
+                };
+                addCircleToDraw(targetView, circle);
+                break;
+            }
+            case WidgetIPC::DrawType::DrawCircle: {
+                Circle circle{
+                    {command.x, command.y},
+                    command.value,
+                    command.color,
+                    false,
+                    command.thickness
+                };
+                addCircleToDraw(targetView, circle);
+                break;
+            }
+            case WidgetIPC::DrawType::DrawText: {
+                Text text{
+                    command.text,
+                    command.color,
+                    {command.x, command.y},
+                    FontWithSize(font, command.value),
+                    false
+                };
+                addTextToDraw(targetView, text);
+                break;
+            }
+        }
+    }
 }
 
-std::string Widget::computeSourceHash(const fs::path& path) const {
-    std::ifstream file(path, std::ios::binary);
-    std::ostringstream ss;
-    ss << file.rdbuf();
-    file.close();
-    std::string contents = ss.str();
+void Widget::render(MyView targetView, Font font) {
+    if (usesSDKProtocol) {
+        if (hasInitialFrame) {
+            render(initialFrame, targetView, font);
+            hasInitialFrame = false;
+            return;
+        }
 
-    // std::hash is fine here -- this only needs to detect "did the file
-    // change since last build," not resist adversarial collisions.
-    size_t h = std::hash<std::string>{}(contents);
-
-    std::ostringstream hex;
-    hex << std::hex << h;
-    return hex.str();
-}
-
-void Widget::writeSourceHash(const fs::path& hashFile, const fs::path& path) const {
-    std::ofstream file(hashFile);
-    file << computeSourceHash(path);
-    file.close();
+        WidgetIPC::FrameResult frame;
+        if (executeFrame(frame, takeInputEvents(targetView))) {
+            render(frame, targetView, font);
+        }
+        return;
+    }
+    render(executeLegacy(), targetView, font);
 }
 
 void Widget::startDisplayLink(double frameInterval, Font font) {
     if (displayRunning) return;
     displayRunning = true;
 
-    render(view(), font);
+    if (usesSDKProtocol && hasInitialFrame) {
+        render(initialFrame, view(), font);
+        hasInitialFrame = false;
+    } else {
+        render(view(), font);
+    }
 
-    NSTimeInterval interval = frameInterval / 1000.0;
-    Widget *widget = this;
+    if (!std::isfinite(frameInterval) || frameInterval <= 0.0)
+        frameInterval = 16.66666667;
 
-    // Each widget gets its own serial background queue so a slow widget
-    // only serializes against itself, never against the others.
+    const NSTimeInterval interval = std::max(1.0, frameInterval) / 1000.0;
+    Widget* widget = this;
+
     dispatch_queue_t queue = dispatch_queue_create(
         ("widgies.render." + mainDirectory.filename().string()).c_str(),
         DISPATCH_QUEUE_SERIAL);
+    displayQueue = (__bridge_retained void*)queue;
 
-    NSTimer *timer = [NSTimer scheduledTimerWithTimeInterval:interval
+    NSTimer* timer = [NSTimer scheduledTimerWithTimeInterval:interval
                                                       repeats:YES
-                                                        block:^(NSTimer *t) {
+                                                        block:^(NSTimer* t) {
         if (!widget->displayRunning) {
             [t invalidate];
             return;
         }
+        if ([NSApp isHidden] || widget->frameQueued.exchange(true))
+            return;
 
-        if ([NSApp isHidden]) return;
+        if (widget->usesSDKProtocol) {
+            const auto events = takeInputEvents(widget->view());
+            dispatch_async(queue, ^{
+                if (!widget->displayRunning) {
+                    widget->frameQueued = false;
+                    return;
+                }
 
-        dispatch_async(queue, ^{
-            if (!widget->displayRunning) return;
+                WidgetIPC::FrameResult frame;
+                const bool success = widget->executeFrame(frame, events);
+                widget->frameQueued = false;
+                if (!success) {
+                    widget->displayRunning = false;
+                    return;
+                }
 
-            // The blocking fgets() round-trip now happens off the main thread.
-            auto lines = widget->execute(); // renamed/exposed version of execute()
-
-            dispatch_async(dispatch_get_main_queue(), ^{
-                auto view = widget->view();
-
-                widget->render(lines, view, font);
-                widget->window.displayNow();
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    if (!widget->displayRunning) return;
+                    widget->render(frame, widget->view(), font);
+                    widget->window.displayNow();
+                });
             });
-        });
+        } else {
+            dispatch_async(queue, ^{
+                if (!widget->displayRunning) {
+                    widget->frameQueued = false;
+                    return;
+                }
+
+                auto lines = widget->executeLegacy();
+                widget->frameQueued = false;
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    if (!widget->displayRunning) return;
+                    widget->render(lines, widget->view(), font);
+                    widget->window.displayNow();
+                });
+            });
+        }
     }];
 
     displayTimer = (__bridge_retained void*)timer;
+}
+
+void Widget::stopDisplayQueue() {
+    if (!displayQueue) return;
+    dispatch_queue_t queue = (__bridge dispatch_queue_t)displayQueue;
+    dispatch_sync(queue, ^{});
+    CFBridgingRelease(displayQueue);
+    displayQueue = nullptr;
 }
 
 void Widget::stopDisplayLink() {
     displayRunning = false;
 
     if (displayTimer) {
-        auto timer = (__bridge NSTimer *)displayTimer;
+        NSTimer* timer = (__bridge NSTimer*)displayTimer;
         [timer invalidate];
-
         CFBridgingRelease(displayTimer);
         displayTimer = nullptr;
     }
+
+    stopDisplayQueue();
 }
 
 bool Widget::startExecutable() {
+    return usesSDKProtocol ? startSDKExecutable() : startLegacyExecutable();
+}
+
+bool Widget::startLegacyExecutable() {
     if (running) return true;
 
-    int stdinPipe[2], stdoutPipe[2];
-    pipe(stdinPipe);
-    pipe(stdoutPipe);
-
-    pid = fork();
-
-    if (pid == 0) {
-        // --- child process ---
-        dup2(stdinPipe[0], STDIN_FILENO);
-        dup2(stdoutPipe[1], STDOUT_FILENO);
-
-        close(stdinPipe[0]);
-        close(stdinPipe[1]);
-        close(stdoutPipe[0]);
-        close(stdoutPipe[1]);
-
-        execlp((mainDirectory / "build" / "main").c_str(), "main", nullptr);
-        _exit(127); // only reached if execlp fails
+    int stdinPipe[2]{-1, -1};
+    int stdoutPipe[2]{-1, -1};
+    if (::pipe(stdinPipe) != 0 || ::pipe(stdoutPipe) != 0) {
+        std::cerr << "Widgies: failed to create widget pipes: " << std::strerror(errno) << '\n';
+        if (stdinPipe[0] >= 0) ::close(stdinPipe[0]);
+        if (stdinPipe[1] >= 0) ::close(stdinPipe[1]);
+        if (stdoutPipe[0] >= 0) ::close(stdoutPipe[0]);
+        if (stdoutPipe[1] >= 0) ::close(stdoutPipe[1]);
+        return false;
     }
 
-    // --- parent process ---
-    close(stdinPipe[0]);
-    close(stdoutPipe[1]);
+    std::signal(SIGPIPE, SIG_IGN);
+    pid = ::fork();
+    if (pid < 0) {
+        std::cerr << "Widgies: fork failed: " << std::strerror(errno) << '\n';
+        for (int fd : stdinPipe) ::close(fd);
+        for (int fd : stdoutPipe) ::close(fd);
+        pid = -1;
+        return false;
+    }
 
-    toEXE   = fdopen(stdinPipe[1], "w");
-    fromEXE = fdopen(stdoutPipe[0], "r");
+    if (pid == 0) {
+        ::dup2(stdinPipe[0], STDIN_FILENO);
+        ::dup2(stdoutPipe[1], STDOUT_FILENO);
+        for (int fd : stdinPipe) ::close(fd);
+        for (int fd : stdoutPipe) ::close(fd);
+        const fs::path executable = mainDirectory / "build" / "main";
+        ::execl(executable.c_str(), executable.filename().c_str(), nullptr);
+        ::dprintf(STDERR_FILENO, "Widgies: unable to launch legacy widget %s: %s\n",
+                  executable.c_str(), std::strerror(errno));
+        _exit(127);
+    }
+
+    ::close(stdinPipe[0]);
+    ::close(stdoutPipe[1]);
+    toEXE = ::fdopen(stdinPipe[1], "w");
+    fromEXE = ::fdopen(stdoutPipe[0], "r");
+    if (!toEXE || !fromEXE) {
+        std::cerr << "Widgies: fdopen failed while connecting legacy widget pipes.\n";
+        if (toEXE) std::fclose(toEXE); else ::close(stdinPipe[1]);
+        if (fromEXE) std::fclose(fromEXE); else ::close(stdoutPipe[0]);
+        toEXE = nullptr;
+        fromEXE = nullptr;
+        ::kill(pid, SIGTERM);
+        ::waitpid(pid, nullptr, 0);
+        pid = -1;
+        return false;
+    }
+
+    std::setvbuf(toEXE, nullptr, _IOLBF, 0);
     running = true;
     return true;
 }
 
-void Widget::stopExecutable() {
-    if (!running) return;
-    fclose(toEXE);
-    fclose(fromEXE);
+bool Widget::startSDKExecutable() {
+    if (running) return true;
 
-    int status;
-    waitpid(pid, &status, 0);
-
-    if (WIFEXITED(status)) {
-        int exitCode = WEXITSTATUS(status);
-    } else if (WIFSIGNALED(status)) {
-        int sig = WTERMSIG(status);
+    const fs::path executable = sdkExecutablePath();
+    if (executable.empty() || !fs::is_regular_file(executable)
+        || ::access(executable.c_str(), X_OK) != 0) {
+        std::cerr << "Widgies: SDK widget executable is missing or not executable: "
+                  << executable << '\n';
+        return false;
     }
 
+    int stdinPipe[2]{-1, -1};
+    int stdoutPipe[2]{-1, -1};
+    if (::pipe(stdinPipe) != 0 || ::pipe(stdoutPipe) != 0) {
+        std::cerr << "Widgies: failed to create SDK widget pipes: " << std::strerror(errno) << '\n';
+        if (stdinPipe[0] >= 0) ::close(stdinPipe[0]);
+        if (stdinPipe[1] >= 0) ::close(stdinPipe[1]);
+        if (stdoutPipe[0] >= 0) ::close(stdoutPipe[0]);
+        if (stdoutPipe[1] >= 0) ::close(stdoutPipe[1]);
+        return false;
+    }
+
+    std::signal(SIGPIPE, SIG_IGN);
+
+    pid = ::fork();
+    if (pid < 0) {
+        std::cerr << "Widgies: fork failed while launching SDK widget: "
+                  << std::strerror(errno) << '\n';
+        for (int fd : stdinPipe) ::close(fd);
+        for (int fd : stdoutPipe) ::close(fd);
+        pid = -1;
+        return false;
+    }
+
+    if (pid == 0) {
+        ::dup2(stdinPipe[0], STDIN_FILENO);
+        ::dup2(stdoutPipe[1], STDOUT_FILENO);
+        for (int fd : stdinPipe) ::close(fd);
+        for (int fd : stdoutPipe) ::close(fd);
+        ::chdir(mainDirectory.c_str());
+        const std::string executableString = executable.string();
+        const std::string executableName = executable.filename().string();
+        ::execl(executableString.c_str(), executableName.c_str(), nullptr);
+        ::dprintf(STDERR_FILENO, "Widgies: unable to launch SDK widget %s: %s\n",
+                  executableString.c_str(), std::strerror(errno));
+        _exit(127);
+    }
+
+    ::close(stdinPipe[0]);
+    ::close(stdoutPipe[1]);
+    ipcInput = stdinPipe[1];
+    ipcOutput = stdoutPipe[0];
+    running = true;
+    lastFrameTime = {};
+
+    std::string error;
+    if (!WidgetIPC::sendInitialize(ipcInput, static_cast<float>(width),
+                                   static_cast<float>(height), error)
+        || !WidgetIPC::receiveReady(ipcOutput, error)) {
+        std::cerr << "Widgies: SDK widget failed to initialize (" << mainDirectory.filename()
+                  << "): " << error << '\n';
+        stopExecutable();
+        return false;
+    }
+    return true;
+}
+
+void Widget::stopExecutable() {
+    if (usesSDKProtocol && ipcInput >= 0) {
+        std::string ignored;
+        WidgetIPC::sendShutdown(ipcInput, ignored);
+        ::close(ipcInput);
+        ipcInput = -1;
+    }
+
+    if (ipcOutput >= 0) {
+        ::close(ipcOutput);
+        ipcOutput = -1;
+    }
+
+    if (toEXE) {
+        std::fclose(toEXE);
+        toEXE = nullptr;
+    }
+    if (fromEXE) {
+        std::fclose(fromEXE);
+        fromEXE = nullptr;
+    }
+
+    if (pid > 0) {
+        int status = 0;
+        bool exited = false;
+        for (int attempt = 0; attempt < 25; ++attempt) {
+            const pid_t result = ::waitpid(pid, &status, WNOHANG);
+            if (result == pid) {
+                exited = true;
+                break;
+            }
+            if (result < 0 && errno != EINTR) {
+                exited = true;
+                break;
+            }
+            std::this_thread::sleep_for(std::chrono::milliseconds(20));
+        }
+
+        if (!exited) {
+            ::kill(pid, SIGTERM);
+            for (int attempt = 0; attempt < 25; ++attempt) {
+                const pid_t result = ::waitpid(pid, &status, WNOHANG);
+                if (result == pid) {
+                    exited = true;
+                    break;
+                }
+                if (result < 0 && errno != EINTR) {
+                    exited = true;
+                    break;
+                }
+                std::this_thread::sleep_for(std::chrono::milliseconds(20));
+            }
+        }
+
+        if (!exited) {
+            ::kill(pid, SIGKILL);
+            while (::waitpid(pid, &status, 0) < 0 && errno == EINTR) {}
+        }
+    }
+
+    pid = -1;
     running = false;
 }
 
 bool Widget::writeToExecutable(const std::string& data) {
     if (!running || !toEXE) return false;
+    if (std::fwrite(data.data(), 1, data.size(), toEXE) != data.size())
+        return false;
+    return std::fflush(toEXE) == 0;
+}
 
-    if (fputs(data.c_str(), toEXE) == EOF) {
-        return false; // write failed, e.g. child already died (SIGPIPE)
-    }
-    fflush(toEXE);
-    return true;
+double Widget::targetFrameMS() {
+    auto& config = manifest();
+    if (const auto value = optionalTomlNumber(config["runtime"]["targetFrameMS"]);
+        value && std::isfinite(*value) && *value > 0.0)
+        return *value;
+    if (const auto value = optionalTomlNumber(config["targetFrameMS"]);
+        value && std::isfinite(*value) && *value > 0.0)
+        return *value;
+    return 16.66666667;
 }
 
 toml::parse_result& Widget::manifest() {
@@ -443,11 +918,11 @@ toml::parse_result& Widget::manifest() {
         _manifest = toml::parse_file((mainDirectory / "manifest.toml").string());
         computedManifest = true;
     }
-
     return _manifest;
 }
 
 void Widget::saveManifest() {
+    if (!computedManifest || !_manifest) return;
     std::ofstream file(mainDirectory / "manifest.toml");
-    file << _manifest;
+    if (file) file << _manifest;
 }

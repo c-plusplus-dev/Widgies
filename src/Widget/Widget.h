@@ -1,16 +1,18 @@
-//
-// Created by Ayaan Banday on 2025-11-15.
-//
-
 #ifndef WIDGIES_WIDGET_H
 #define WIDGIES_WIDGET_H
 
+#include <atomic>
+#include <chrono>
+#include <cstdio>
 #include <filesystem>
 #include <string>
 #include <vector>
+#include <sys/types.h>
 #include <toml++/toml.hpp>
+
 #include "Render/Render.h"
 #include "Window/Window.h"
+#include "Widget/WidgetProtocol.h"
 
 namespace fs = std::filesystem;
 
@@ -30,65 +32,69 @@ public:
     Widget(Widget&& other) noexcept;
     Widget& operator=(Widget&& other) noexcept;
 
-    void setDraw(const fs::path &pathToWidget);
-    void setMainDirectory(const fs::path &mainDirectory);
+    void setDraw(const fs::path& pathToWidget);
+    void setMainDirectory(const fs::path& mainDirectory);
 
-    // Compiles the widget's .gum source via the gum compiler. Returns
-    // false (and leaves an error on stderr/stdout) if compilation failed.
-    [[nodiscard]] bool build(const fs::path &gumCompiler) const;
+    // SDK widgets use the prebuilt executable from [build].executable.
+    // Older manifests without that key keep using the Gum compiler.
+    [[nodiscard]] bool build(const fs::path& gumCompiler);
 
-    // Runs the compiled widget once against sampleEncodedData and records
-    // the bounding box of everything it draws into width/height. Meant to
-    // be called once after build(), before createWindow().
+    // Performs the initial widget frame and determines a content-based size
+    // for SDK widgets unless explicit dimensions are present in the manifest.
     void computeBounds();
 
-    // Creates this widget's own on-screen window, sized to width/height
-    // and positioned at (x, y) using a top-left screen origin (y grows
-    // downward, matching how the widget's own content is authored).
-    // screenHeight converts that into Cocoa's native bottom-left window
-    // coordinate system. Requires computeBounds() to have run first.
     void createWindow(CGFloat screenHeight);
-
-    // This widget's own MyView, for use with render(). Null until
-    // createWindow() has been called.
     [[nodiscard]] MyView view() const;
 
-    // Runs the compiled widget against encodedData and forwards every
-    // primitive it emits to the given view.
     void render(MyView view, Font font);
     void render(const std::vector<std::string>& lines, MyView view, Font font) const;
+    void render(const WidgetIPC::FrameResult& frame, MyView view, Font font) const;
 
     void startDisplayLink(double frameInterval, Font font);
     void stopDisplayLink();
 
+    [[nodiscard]] double targetFrameMS();
     toml::parse_result& manifest();
     void saveManifest();
 
 private:
-    // Runs the compiled widget binary with encodedData as its argument and
-    // returns its stdout, one line per element.
-    [[nodiscard]] std::vector<std::string> execute();
+    [[nodiscard]] std::vector<std::string> executeLegacy();
+    [[nodiscard]] bool executeFrame(WidgetIPC::FrameResult& frame,
+                                    const std::vector<ViewInputEvent>& events);
 
     [[nodiscard]] std::string computeSourceHash(const fs::path& path) const;
     void writeSourceHash(const fs::path& hashFile, const fs::path& path) const;
 
+    [[nodiscard]] fs::path sdkExecutablePath() const;
     bool startExecutable();
+    bool startLegacyExecutable();
+    bool startSDKExecutable();
     void stopExecutable();
-
     bool writeToExecutable(const std::string& data);
+
+    void stopDisplayQueue();
 
     WindowHandler window;
 
     void* displayTimer = nullptr;
-    std::atomic<bool> displayRunning = false;
+    void* displayQueue = nullptr;
+    std::atomic<bool> displayRunning{false};
+    std::atomic<bool> frameQueued{false};
+
     bool running = false;
+    bool usesSDKProtocol = false;
+    bool hasInitialFrame = false;
     FILE* toEXE = nullptr;
     FILE* fromEXE = nullptr;
+    int ipcInput = -1;
+    int ipcOutput = -1;
     pid_t pid = -1;
+
+    std::chrono::steady_clock::time_point lastFrameTime{};
+    WidgetIPC::FrameResult initialFrame;
 
     toml::parse_result _manifest;
     bool computedManifest = false;
 };
 
-
-#endif //WIDGIES_WIDGET_H
+#endif // WIDGIES_WIDGET_H

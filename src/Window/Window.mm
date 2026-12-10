@@ -1,6 +1,21 @@
 #import "Window.h"
 #import <Cocoa/Cocoa.h>
 
+@interface WidgetWindow : NSWindow
+@end
+
+@implementation WidgetWindow
+
+- (BOOL)canBecomeKeyWindow {
+    return YES;
+}
+
+- (BOOL)canBecomeMainWindow {
+    return NO;
+}
+
+@end
+
 WindowHandler::WindowHandler() = default;
 
 WindowHandler::~WindowHandler() {
@@ -31,7 +46,7 @@ WindowHandler& WindowHandler::operator=(WindowHandler&& other) noexcept {
 }
 
 void WindowHandler::create(CGRect frame, bool floating) {
-    NSWindow *window = [[NSWindow alloc] initWithContentRect:frame
+    NSWindow *window = [[WidgetWindow alloc] initWithContentRect:frame
                                                      styleMask:NSWindowStyleMaskBorderless
                                                        backing:NSBackingStoreBuffered
                                                          defer:NO];
@@ -41,6 +56,7 @@ void WindowHandler::create(CGRect frame, bool floating) {
     [window setLevel:floating ? NSFloatingWindowLevel : (CGWindowLevelForKey(kCGDesktopIconWindowLevelKey) + 1)];
     [window setHasShadow:floating];
     [window setIgnoresMouseEvents:floating];
+    [window setAcceptsMouseMovedEvents:YES];
 
     myView = createView(frame);
     [window setContentView:(__bridge NSView *)myView];

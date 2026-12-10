@@ -221,6 +221,7 @@ NSFont *LoadFontFromFile_(std::string &filePath, CGFloat fontSize) {
 @interface TextObject : NSObject {
 @public
     Text text;
+    __strong NSFont *strongFont;
 }
 
 - (instancetype)initWithText:(const Text &)t;
@@ -233,6 +234,7 @@ NSFont *LoadFontFromFile_(std::string &filePath, CGFloat fontSize) {
     self = [super init];
     if (self) {
         text = t;    // std::string copy constructor
+        strongFont = (__bridge NSFont *)t.font;
     }
     return self;
 }
@@ -297,15 +299,20 @@ NSFont *LoadFontFromFile_(std::string &filePath, CGFloat fontSize) {
 static DragCallback gDragCallback = nullptr;
 static NSMutableDictionary<NSString *, NSImage *> *gImageCache;
 
-@interface MyViewOBJC : NSView
+@interface MyViewOBJC : NSView {
+    std::vector<ViewInputEvent> _inputEvents;
+}
 @property (nonatomic, strong) NSMutableArray *objectsToDraw;
 @property (nonatomic, strong) NSMutableArray<NSNumber *> *objectTypes;
 @property (nonatomic, assign) CGPoint dragOffset; // mouse-click point relative to the window's origin, captured on mouseDown
 - (void)addRectToDraw:(ColorRect)rect;
+- (void)addOutlineRectToDraw:(OutlineRect)rect;
 - (void)addTextToDraw:(Text)text;
 - (void)addLineToDraw:(Line)line;
 - (void)addCircleToDraw:(Circle)circle;
 - (void)addImageToDraw:(Image)image;
+- (void)appendInputEvent:(const ViewInputEvent &)event;
+- (std::vector<ViewInputEvent>)takeInputEvents;
 @end
 
 @implementation MyViewOBJC
@@ -322,6 +329,12 @@ static NSMutableDictionary<NSString *, NSImage *> *gImageCache;
 - (void)addRectToDraw:(ColorRect)rect {
     [self.objectsToDraw addObject:[NSValue valueWithColorRect:rect]];
     [self.objectTypes addObject:[NSNumber numberWithInt:OBJTYPE_RECT]];
+    [self setNeedsDisplay:YES];
+}
+
+- (void)addOutlineRectToDraw:(OutlineRect)rect {
+    [self.objectsToDraw addObject:[NSValue valueWithBytes:&rect objCType:@encode(OutlineRect)]];
+    [self.objectTypes addObject:[NSNumber numberWithInt:OBJTYPE_OUTLINE_RECT]];
     [self setNeedsDisplay:YES];
 }
 
@@ -349,21 +362,124 @@ static NSMutableDictionary<NSString *, NSImage *> *gImageCache;
     [self setNeedsDisplay:YES];
 }
 
+- (void)appendInputEvent:(const ViewInputEvent &)event {
+    _inputEvents.push_back(event);
+}
+
+- (std::vector<ViewInputEvent>)takeInputEvents {
+    std::vector<ViewInputEvent> result;
+    result.swap(_inputEvents);
+    return result;
+}
+
+- (BOOL)acceptsFirstResponder {
+    return YES;
+}
+
+- (BOOL)becomeFirstResponder {
+    BOOL result = [super becomeFirstResponder];
+    if (result) {
+        ViewInputEvent event{};
+        event.type = ViewInputType::Focus;
+        event.focused = true;
+        [self appendInputEvent:event];
+    }
+    return result;
+}
+
+- (BOOL)resignFirstResponder {
+    BOOL result = [super resignFirstResponder];
+    if (result) {
+        ViewInputEvent event{};
+        event.type = ViewInputType::Focus;
+        event.focused = false;
+        [self appendInputEvent:event];
+    }
+    return result;
+}
+
+- (CGPoint)widgetPointForEvent:(NSEvent *)event {
+    NSPoint point = [self convertPoint:event.locationInWindow fromView:nil];
+    return CGPointMake(point.x, NSHeight(self.bounds) - point.y);
+}
+
+- (void)appendMouseButton:(NSEvent *)event pressed:(BOOL)pressed {
+    const CGPoint point = [self widgetPointForEvent:event];
+    ViewInputEvent input{};
+    input.type = ViewInputType::MouseButton;
+    input.button = static_cast<std::uint8_t>(event.buttonNumber);
+    input.pressed = pressed;
+    input.x = static_cast<float>(point.x);
+    input.y = static_cast<float>(point.y);
+    [self appendInputEvent:input];
+}
+
+- (void)appendMouseMove:(NSEvent *)event {
+    const CGPoint point = [self widgetPointForEvent:event];
+    ViewInputEvent input{};
+    input.type = ViewInputType::MouseMove;
+    input.x = static_cast<float>(point.x);
+    input.y = static_cast<float>(point.y);
+    [self appendInputEvent:input];
+}
+
+- (void)keyDown:(NSEvent *)event {
+    ViewInputEvent input{};
+    input.type = ViewInputType::Key;
+    input.keyCode = static_cast<std::uint32_t>(event.keyCode);
+    input.pressed = true;
+    input.repeat = event.isARepeat;
+    [self appendInputEvent:input];
+}
+
+- (void)keyUp:(NSEvent *)event {
+    ViewInputEvent input{};
+    input.type = ViewInputType::Key;
+    input.keyCode = static_cast<std::uint32_t>(event.keyCode);
+    input.pressed = false;
+    [self appendInputEvent:input];
+}
+
+- (void)mouseMoved:(NSEvent *)event {
+    [self appendMouseMove:event];
+}
+
 - (BOOL)acceptsFirstMouse:(NSEvent *)event {
-    // Let a click start a drag immediately even if this widget's window
-    // wasn't already key/focused.
     return YES;
 }
 
 - (void)mouseDown:(NSEvent *)event {
     [self.window makeKeyAndOrderFront:nil];
+    [self.window makeFirstResponder:self];
+    [self appendMouseButton:event pressed:YES];
     NSPoint mouseScreenLocation = [NSEvent mouseLocation];
     NSPoint windowOrigin = self.window.frame.origin;
     self.dragOffset = NSMakePoint(mouseScreenLocation.x - windowOrigin.x,
                                    mouseScreenLocation.y - windowOrigin.y);
 }
 
+- (void)mouseUp:(NSEvent *)event {
+    [self appendMouseButton:event pressed:NO];
+}
+
+- (void)rightMouseDown:(NSEvent *)event {
+    [self appendMouseButton:event pressed:YES];
+}
+
+- (void)rightMouseUp:(NSEvent *)event {
+    [self appendMouseButton:event pressed:NO];
+}
+
+- (void)otherMouseDown:(NSEvent *)event {
+    [self appendMouseButton:event pressed:YES];
+}
+
+- (void)otherMouseUp:(NSEvent *)event {
+    [self appendMouseButton:event pressed:NO];
+}
+
 - (void)mouseDragged:(NSEvent *)event {
+    [self appendMouseMove:event];
     NSPoint mouseScreenLocation = [NSEvent mouseLocation];
     CGPoint proposedOrigin = CGPointMake(mouseScreenLocation.x - self.dragOffset.x,
                                           mouseScreenLocation.y - self.dragOffset.y);
@@ -374,6 +490,22 @@ static NSMutableDictionary<NSString *, NSImage *> *gImageCache;
     }
 
     [self.window setFrameOrigin:finalOrigin];
+}
+
+- (void)rightMouseDragged:(NSEvent *)event {
+    [self appendMouseMove:event];
+}
+
+- (void)otherMouseDragged:(NSEvent *)event {
+    [self appendMouseMove:event];
+}
+
+- (void)scrollWheel:(NSEvent *)event {
+    ViewInputEvent input{};
+    input.type = ViewInputType::MouseScroll;
+    input.deltaX = static_cast<float>(event.scrollingDeltaX);
+    input.deltaY = static_cast<float>(event.scrollingDeltaY);
+    [self appendInputEvent:input];
 }
 
 - (void)drawRect:(NSRect)dirtyRect {
@@ -395,12 +527,23 @@ static NSMutableDictionary<NSString *, NSImage *> *gImageCache;
                 CGContextFillPath(context);
                 CGPathRelease(squirclePath);
             } else CGContextFillRect(context, rect.rect);
+        } else if (type.intValue == OBJTYPE_OUTLINE_RECT) {
+            OutlineRect rect;
+            [self.objectsToDraw[i] getValue:&rect];
+            rect.rect.origin.y = dirtyRect.size.height - rect.rect.size.height - rect.rect.origin.y;
+            CGContextSetStrokeColorWithColor(context,
+                [NSColor colorWithCalibratedRed:rect.color.r / 255.0
+                                         green:rect.color.g / 255.0
+                                          blue:rect.color.b / 255.0
+                                         alpha:rect.color.a / 255.0].CGColor);
+            CGContextSetLineWidth(context, rect.thickness);
+            CGContextStrokeRect(context, rect.rect);
         } else if (type.intValue == OBJTYPE_TEXT) {
             TextObject *obj = (TextObject *)self.objectsToDraw[i];
             Text text = obj->text;
             NSString *str = [NSString stringWithUTF8String:text.text.c_str()];
             NSDictionary *attrs = @{
-                NSFontAttributeName: (__bridge NSFont *)text.font,
+                NSFontAttributeName: obj->strongFont ?: (__bridge NSFont *)text.font,
                 NSForegroundColorAttributeName: [NSColor colorWithCalibratedRed:text.color.r/255.0
                                                                           green:text.color.g/255.0
                                                                            blue:text.color.b/255.0
@@ -504,6 +647,11 @@ void addRectToDraw(MyView view, ColorRect rect) {
     [myView addRectToDraw:rect];
 }
 
+void addOutlineRectToDraw(MyView view, OutlineRect rect) {
+    auto myView = (__bridge MyViewOBJC *)view;
+    [myView addOutlineRectToDraw:rect];
+}
+
 void addTextToDraw(MyView view, Text text) {
     auto myView = (__bridge MyViewOBJC *)view;
     [myView addTextToDraw:std::move(text)];
@@ -524,8 +672,22 @@ void addImageToDraw(MyView view, Image image) {
     [myView addImageToDraw:std::move(image)];
 }
 
+std::vector<ViewInputEvent> takeInputEvents(MyView view) {
+    if (!view) return {};
+    auto myView = (__bridge MyViewOBJC *)view;
+    return [myView takeInputEvents];
+}
+
 void setDragCallback(DragCallback callback) {
     gDragCallback = callback;
+}
+
+Font FontWithSize(Font baseFont, CGFloat fontSize) {
+    if (!baseFont || !std::isfinite(fontSize) || fontSize <= 0.0)
+        return baseFont;
+    NSFont *font = (__bridge NSFont *)baseFont;
+    NSFont *resized = [NSFont fontWithDescriptor:font.fontDescriptor size:fontSize];
+    return resized ? (__bridge Font)resized : baseFont;
 }
 
 Font LoadFontFromFile(std::string &filePath, CGFloat fontSize) {

@@ -32,6 +32,8 @@ add_executable(Widgies MACOSX_BUNDLE
         ${RESOURCE_FILES}
         src/Widget/Widget.mm
         src/Widget/Widget.h
+        src/Widget/WidgetProtocol.cpp
+        src/Widget/WidgetProtocol.h
         src/Helpers.h
         src/Window/Window.mm
         src/Window/Window.h
@@ -65,6 +67,8 @@ add_executable(SplashScreen
         src/Render/Render.h
         src/Widget/Widget.mm
         src/Widget/Widget.h
+        src/Widget/WidgetProtocol.cpp
+        src/Widget/WidgetProtocol.h
         src/Helpers.h
         src/Window/Window.mm
         src/Window/Window.h

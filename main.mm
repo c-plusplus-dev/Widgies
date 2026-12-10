@@ -454,8 +454,7 @@ int main(int argc, const char* argv[]) {
     for (auto &widget : widgets) {
         double fraction = static_cast<double>(started+1) / static_cast<double>(std::max<size_t>(1, widgets.size()));
         widget->createWindow(screenHeight);
-        auto config = widget->manifest();
-        widget->startDisplayLink(config["targetFrameMS"].value_or(16.66666667), font); // frameInterval in ms
+        widget->startDisplayLink(widget->targetFrameMS(), font); // targetFrameMS is a host-side frame interval
         splash.progress(static_cast<int>(fraction * 100));
         started++;
     }
