@@ -176,6 +176,7 @@ Widget::Widget(Widget&& other) noexcept
     other.ipcOutput = -1;
     other.pid = -1;
     other.hasInitialFrame = false;
+    other.computedManifest = false;
 }
 
 Widget& Widget::operator=(Widget&& other) noexcept {
