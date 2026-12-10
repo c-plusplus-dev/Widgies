@@ -311,8 +311,8 @@ static NSMutableDictionary<NSString *, NSImage *> *gImageCache;
 - (void)addLineToDraw:(Line)line;
 - (void)addCircleToDraw:(Circle)circle;
 - (void)addImageToDraw:(Image)image;
-- (void)appendInputEvent:(const ViewInputEvent &)event;
-- (std::vector<ViewInputEvent>)takeInputEvents;
+- (void)appendInputEventBytes:(const void *)event;
+- (void)takeInputEventsInto:(void *)destination;
 @end
 
 @implementation MyViewOBJC
@@ -362,40 +362,49 @@ static NSMutableDictionary<NSString *, NSImage *> *gImageCache;
     [self setNeedsDisplay:YES];
 }
 
-- (void)appendInputEvent:(const ViewInputEvent &)event {
+- (void)appendInputEventBytes:(const void *)eventBytes {
+    const auto& event = *static_cast<const ViewInputEvent *>(eventBytes);
     _inputEvents.push_back(event);
 }
 
-- (std::vector<ViewInputEvent>)takeInputEvents {
-    std::vector<ViewInputEvent> result;
+- (void)takeInputEventsInto:(void *)destination {
+    auto& result = *static_cast<std::vector<ViewInputEvent> *>(destination);
     result.swap(_inputEvents);
-    return result;
 }
 
 - (BOOL)acceptsFirstResponder {
     return YES;
 }
 
-- (BOOL)becomeFirstResponder {
-    BOOL result = [super becomeFirstResponder];
-    if (result) {
-        ViewInputEvent event{};
-        event.type = ViewInputType::Focus;
-        event.focused = true;
-        [self appendInputEvent:event];
+- (void)viewDidMoveToWindow {
+    [super viewDidMoveToWindow];
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+    if (self.window) {
+        [[NSNotificationCenter defaultCenter] addObserver:self
+                                                 selector:@selector(widgetWindowDidBecomeKey:)
+                                                     name:NSWindowDidBecomeKeyNotification
+                                                   object:self.window];
+        [[NSNotificationCenter defaultCenter] addObserver:self
+                                                 selector:@selector(widgetWindowDidResignKey:)
+                                                     name:NSWindowDidResignKeyNotification
+                                                   object:self.window];
     }
-    return result;
 }
 
-- (BOOL)resignFirstResponder {
-    BOOL result = [super resignFirstResponder];
-    if (result) {
-        ViewInputEvent event{};
-        event.type = ViewInputType::Focus;
-        event.focused = false;
-        [self appendInputEvent:event];
-    }
-    return result;
+- (void)widgetWindowDidBecomeKey:(NSNotification *)notification {
+    (void)notification;
+    ViewInputEvent event{};
+    event.type = ViewInputType::Focus;
+    event.focused = true;
+    [self appendInputEventBytes:&event];
+}
+
+- (void)widgetWindowDidResignKey:(NSNotification *)notification {
+    (void)notification;
+    ViewInputEvent event{};
+    event.type = ViewInputType::Focus;
+    event.focused = false;
+    [self appendInputEventBytes:&event];
 }
 
 - (CGPoint)widgetPointForEvent:(NSEvent *)event {
@@ -411,7 +420,7 @@ static NSMutableDictionary<NSString *, NSImage *> *gImageCache;
     input.pressed = pressed;
     input.x = static_cast<float>(point.x);
     input.y = static_cast<float>(point.y);
-    [self appendInputEvent:input];
+    [self appendInputEventBytes:&input];
 }
 
 - (void)appendMouseMove:(NSEvent *)event {
@@ -420,7 +429,7 @@ static NSMutableDictionary<NSString *, NSImage *> *gImageCache;
     input.type = ViewInputType::MouseMove;
     input.x = static_cast<float>(point.x);
     input.y = static_cast<float>(point.y);
-    [self appendInputEvent:input];
+    [self appendInputEventBytes:&input];
 }
 
 - (void)keyDown:(NSEvent *)event {
@@ -429,7 +438,7 @@ static NSMutableDictionary<NSString *, NSImage *> *gImageCache;
     input.keyCode = static_cast<std::uint32_t>(event.keyCode);
     input.pressed = true;
     input.repeat = event.isARepeat;
-    [self appendInputEvent:input];
+    [self appendInputEventBytes:&input];
 }
 
 - (void)keyUp:(NSEvent *)event {
@@ -437,7 +446,7 @@ static NSMutableDictionary<NSString *, NSImage *> *gImageCache;
     input.type = ViewInputType::Key;
     input.keyCode = static_cast<std::uint32_t>(event.keyCode);
     input.pressed = false;
-    [self appendInputEvent:input];
+    [self appendInputEventBytes:&input];
 }
 
 - (void)mouseMoved:(NSEvent *)event {
@@ -505,7 +514,7 @@ static NSMutableDictionary<NSString *, NSImage *> *gImageCache;
     input.type = ViewInputType::MouseScroll;
     input.deltaX = static_cast<float>(event.scrollingDeltaX);
     input.deltaY = static_cast<float>(event.scrollingDeltaY);
-    [self appendInputEvent:input];
+    [self appendInputEventBytes:&input];
 }
 
 - (void)drawRect:(NSRect)dirtyRect {
@@ -675,7 +684,9 @@ void addImageToDraw(MyView view, Image image) {
 std::vector<ViewInputEvent> takeInputEvents(MyView view) {
     if (!view) return {};
     auto myView = (__bridge MyViewOBJC *)view;
-    return [myView takeInputEvents];
+    std::vector<ViewInputEvent> events;
+    [myView takeInputEventsInto:&events];
+    return events;
 }
 
 void setDragCallback(DragCallback callback) {

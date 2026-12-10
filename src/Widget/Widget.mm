@@ -7,6 +7,8 @@
 #include <cmath>
 #include <cstring>
 #include <fstream>
+#include <fcntl.h>
+#include <initializer_list>
 #include <iostream>
 #include <limits>
 #include <optional>
@@ -29,10 +31,31 @@ bool hasParentTraversal(const fs::path& path) {
     return false;
 }
 
+bool makeCloseOnExecPipe(int descriptors[2]) {
+    descriptors[0] = -1;
+    descriptors[1] = -1;
+    if (::pipe(descriptors) != 0)
+        return false;
+
+    for (int fd : {descriptors[0], descriptors[1]}) {
+        const int flags = ::fcntl(fd, F_GETFD);
+        if (flags < 0 || ::fcntl(fd, F_SETFD, flags | FD_CLOEXEC) < 0) {
+            const int savedError = errno;
+            ::close(descriptors[0]);
+            ::close(descriptors[1]);
+            descriptors[0] = -1;
+            descriptors[1] = -1;
+            errno = savedError;
+            return false;
+        }
+    }
+    return true;
+}
+
 template <typename NodeView>
 std::optional<double> optionalTomlNumber(const NodeView& node) {
-    if (const auto value = node.value<double>()) return *value;
-    if (const auto value = node.value<std::int64_t>()) return static_cast<double>(*value);
+    if (const auto value = node.template value<double>()) return *value;
+    if (const auto value = node.template value<std::int64_t>()) return static_cast<double>(*value);
     return std::nullopt;
 }
 
@@ -712,7 +735,7 @@ bool Widget::startLegacyExecutable() {
 
     int stdinPipe[2]{-1, -1};
     int stdoutPipe[2]{-1, -1};
-    if (::pipe(stdinPipe) != 0 || ::pipe(stdoutPipe) != 0) {
+    if (!makeCloseOnExecPipe(stdinPipe) || !makeCloseOnExecPipe(stdoutPipe)) {
         std::cerr << "Widgies: failed to create widget pipes: " << std::strerror(errno) << '\n';
         if (stdinPipe[0] >= 0) ::close(stdinPipe[0]);
         if (stdinPipe[1] >= 0) ::close(stdinPipe[1]);
@@ -777,7 +800,7 @@ bool Widget::startSDKExecutable() {
 
     int stdinPipe[2]{-1, -1};
     int stdoutPipe[2]{-1, -1};
-    if (::pipe(stdinPipe) != 0 || ::pipe(stdoutPipe) != 0) {
+    if (!makeCloseOnExecPipe(stdinPipe) || !makeCloseOnExecPipe(stdoutPipe)) {
         std::cerr << "Widgies: failed to create SDK widget pipes: " << std::strerror(errno) << '\n';
         if (stdinPipe[0] >= 0) ::close(stdinPipe[0]);
         if (stdinPipe[1] >= 0) ::close(stdinPipe[1]);
