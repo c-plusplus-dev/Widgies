@@ -1,0 +1,3 @@
+@PACKAGE_INIT@
+include("${CMAKE_CURRENT_LIST_DIR}/WidgiesSDKTargets.cmake")
+check_required_components(WidgiesSDK)

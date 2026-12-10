@@ -1,43 +1,39 @@
-//
-// Created by Ayaan on 2026-12-09.
-//
-
 #ifndef WIDGIESSDK_RENDERER_H
 #define WIDGIESSDK_RENDERER_H
-#include <ostream>
+
+#include <cstddef>
+#include <cstdint>
+#include <string_view>
 #include <vector>
 
 #include "Color.h"
 #include "Config.h"
-#include "Renderer.h"
 
 WIDGIES_CODE_BEGIN
 
-struct Command {
-    virtual ~Command() = default;
-
-    virtual void send(std::ostream& out) {}
-};
-
-struct Rect : Command {
-    float x{}, y{}, w{}, h{};
-    Color color;
-
-    void send(std::ostream& out) override;
-};
+class Widget;
 
 class Renderer {
 public:
-    Renderer() = default;
+    void clear(Color color);
+    void fillRect(float x, float y, float width, float height, Color color);
+    void drawRect(float x, float y, float width, float height, Color color, float thickness = 1.0F);
+    void drawLine(float x1, float y1, float x2, float y2, Color color, float thickness = 1.0F);
+    void fillCircle(float x, float y, float radius, Color color);
+    void drawCircle(float x, float y, float radius, Color color, float thickness = 1.0F);
+    void drawText(float x, float y, float fontSize, Color color, std::string_view text);
 
-    bool sendCommands();
-
-    void addRect(Rect rect);
+    [[nodiscard]] std::size_t commandCount() const noexcept;
 
 private:
-    std::vector<std::unique_ptr<Command>> _commands;
+    friend class Widget;
+
+    void reset() noexcept;
+
+    std::vector<std::byte> _commands;
+    std::uint32_t _commandCount{};
 };
 
 WIDGIES_CODE_END
 
-#endif //WIDGIESSDK_RENDERER_H
+#endif
