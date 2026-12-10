@@ -10,7 +10,11 @@ target_include_directories(WidgiesSDK PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
 )
-set_target_properties(WidgiesSDK PROPERTIES\n    EXPORT_NAME SDK\n    CXX_EXTENSIONS OFF\n    POSITION_INDEPENDENT_CODE ON\n)
+set_target_properties(WidgiesSDK PROPERTIES
+    EXPORT_NAME SDK
+    CXX_EXTENSIONS OFF
+    POSITION_INDEPENDENT_CODE ON
+)
 if(MSVC)
     target_compile_options(WidgiesSDK PRIVATE /W4 /permissive-)
 else()
