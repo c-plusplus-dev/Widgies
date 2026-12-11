@@ -7,6 +7,7 @@
 #include <cmath>
 #include <cstring>
 #include <fstream>
+#include <functional>
 #include <fcntl.h>
 #include <initializer_list>
 #include <iostream>
