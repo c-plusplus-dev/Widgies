@@ -35,7 +35,7 @@ public:
     void setDraw(const fs::path& pathToWidget);
     void setMainDirectory(const fs::path& mainDirectory);
 
-    // SDK widgets use the prebuilt executable from [build].executable.
+    // SDK widgets either build with CMake or use the prebuilt executable from [build].executable.
     // Older manifests without that key keep using the Gum compiler.
     [[nodiscard]] bool build(const fs::path& gumCompiler);
 
