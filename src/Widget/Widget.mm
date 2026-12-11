@@ -81,6 +81,110 @@ std::optional<double> optionalTomlNumber(const NodeView& node) {
     return std::nullopt;
 }
 
+bool runBuildCommand(const std::vector<std::string>& arguments,
+                     const fs::path& workingDirectory) {
+    if (arguments.empty()) return false;
+
+    int outputPipe[2]{-1, -1};
+    if (!makeCloseOnExecPipe(outputPipe)) {
+        std::cerr << "Widgies: failed to create CMake output pipe: "
+                  << std::strerror(errno) << '\n';
+        return false;
+    }
+
+    posix_spawn_file_actions_t actions;
+    int spawnError = ::posix_spawn_file_actions_init(&actions);
+    if (spawnError != 0) {
+        std::cerr << "Widgies: could not initialize CMake process actions: "
+                  << std::strerror(spawnError) << '\n';
+        ::close(outputPipe[0]);
+        ::close(outputPipe[1]);
+        return false;
+    }
+
+    auto addAction = [&](int result) {
+        if (result != 0 && spawnError == 0)
+            spawnError = result;
+    };
+
+    addAction(::posix_spawn_file_actions_adddup2(&actions, outputPipe[1], STDOUT_FILENO));
+    addAction(::posix_spawn_file_actions_adddup2(&actions, outputPipe[1], STDERR_FILENO));
+    addAction(::posix_spawn_file_actions_addclose(&actions, outputPipe[0]));
+    addAction(::posix_spawn_file_actions_addclose(&actions, outputPipe[1]));
+    addAction(::posix_spawn_file_actions_addchdir_np(&actions, workingDirectory.c_str()));
+
+    std::vector<char*> childArguments;
+    childArguments.reserve(arguments.size() + 1);
+    for (const auto& argument : arguments)
+        childArguments.push_back(const_cast<char*>(argument.c_str()));
+    childArguments.push_back(nullptr);
+
+    pid_t child = -1;
+    if (spawnError == 0) {
+        spawnError = ::posix_spawnp(&child, childArguments.front(), &actions, nullptr,
+                                    childArguments.data(), environ);
+    }
+    ::posix_spawn_file_actions_destroy(&actions);
+
+    ::close(outputPipe[1]);
+    outputPipe[1] = -1;
+
+    if (spawnError != 0) {
+        std::cerr << "Widgies: could not start CMake command: "
+                  << std::strerror(spawnError) << '\n';
+        ::close(outputPipe[0]);
+        return false;
+    }
+
+    std::cout << "Widgies:";
+    for (const auto& argument : arguments)
+        std::cout << ' ' << argument;
+    std::cout << '\n';
+
+    bool outputReadSucceeded = true;
+    char buffer[4096];
+    while (true) {
+        const ssize_t count = ::read(outputPipe[0], buffer, sizeof(buffer));
+        if (count > 0) {
+            std::cout.write(buffer, count);
+            std::cout.flush();
+            continue;
+        }
+        if (count == 0) break;
+        if (errno == EINTR) continue;
+
+        std::cerr << "Widgies: failed to read CMake output: "
+                  << std::strerror(errno) << '\n';
+        outputReadSucceeded = false;
+        break;
+    }
+    ::close(outputPipe[0]);
+
+    int status = 0;
+    pid_t waitResult;
+    do {
+        waitResult = ::waitpid(child, &status, 0);
+    } while (waitResult < 0 && errno == EINTR);
+
+    if (waitResult < 0) {
+        std::cerr << "Widgies: failed to wait for CMake: "
+                  << std::strerror(errno) << '\n';
+        return false;
+    }
+
+    if (!outputReadSucceeded) return false;
+    if (!WIFEXITED(status)) {
+        std::cerr << "Widgies: CMake terminated unexpectedly.\n";
+        return false;
+    }
+    if (WEXITSTATUS(status) != 0) {
+        std::cerr << "Widgies: CMake exited with status "
+                  << WEXITSTATUS(status) << ".\n";
+        return false;
+    }
+    return true;
+}
+
 void expandBounds(const WidgetIPC::DrawCommand& command,
                   double& maxX, double& maxY,
                   double fallbackWidth, double fallbackHeight) {
@@ -253,7 +357,29 @@ bool Widget::build(const fs::path& gumCompiler) {
         std::cerr << "Widgies: invalid manifest: " << (mainDirectory / "manifest.toml") << std::endl;
         return false;
     }
-    const auto executable = config["build"]["executable"].value<std::string>();
+
+    const auto cmakeNode = config["build"]["cmake"];
+    const auto cmakeOption = cmakeNode.value<bool>();
+    if (cmakeNode && !cmakeOption) {
+        std::cerr << "Widgies: [build].cmake must be a boolean in "
+                  << (mainDirectory / "manifest.toml") << '\n';
+        return false;
+    }
+    const bool useCMake = cmakeOption.value_or(false);
+
+    const auto executableNode = config["build"]["executable"];
+    const auto executable = executableNode.value<std::string>();
+    if (executableNode && !executable) {
+        std::cerr << "Widgies: [build].executable must be a string in "
+                  << (mainDirectory / "manifest.toml") << '\n';
+        return false;
+    }
+
+    if (useCMake && !executable) {
+        std::cerr << "Widgies: [build].cmake requires [build].executable in "
+                  << (mainDirectory / "manifest.toml") << '\n';
+        return false;
+    }
 
     if (executable) {
         usesSDKProtocol = true;
@@ -264,7 +390,57 @@ bool Widget::build(const fs::path& gumCompiler) {
             return false;
         }
 
-        const fs::path binary = (mainDirectory / "build" / relative).lexically_normal();
+        const fs::path buildDirectory = mainDirectory / "build";
+        const fs::path binary = (buildDirectory / relative).lexically_normal();
+
+        if (useCMake) {
+            const fs::path cmakeLists = mainDirectory / "CMakeLists.txt";
+            if (!fs::is_regular_file(cmakeLists)) {
+                std::cerr << "Widgies: CMake builds require a CMakeLists.txt at "
+                          << mainDirectory << '\n';
+                return false;
+            }
+
+            const std::string target = relative.filename().stem().string();
+            if (target.empty()) {
+                std::cerr << "Widgies: could not infer the CMake target from [build].executable: "
+                          << relative << '\n';
+                return false;
+            }
+
+            std::error_code filesystemError;
+            fs::create_directories(buildDirectory, filesystemError);
+            if (filesystemError) {
+                std::cerr << "Widgies: could not create widget build directory "
+                          << buildDirectory << ": " << filesystemError.message() << '\n';
+                return false;
+            }
+
+            const std::string outputDirectory =
+                fs::absolute(binary.parent_path()).lexically_normal().string();
+
+            if (!runBuildCommand({
+                    "cmake", "-S", ".", "-B", "build",
+                    "-DCMAKE_BUILD_TYPE=Release",
+                    "-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=" + outputDirectory,
+                    "-DCMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE=" + outputDirectory
+                }, mainDirectory)) {
+                std::cerr << "Widgies: CMake configuration failed for "
+                          << mainDirectory.filename() << '\n';
+                return false;
+            }
+
+            if (!runBuildCommand({
+                    "cmake", "--build", "build",
+                    "--config", "Release",
+                    "--target", target
+                }, mainDirectory)) {
+                std::cerr << "Widgies: CMake build failed for target "
+                          << target << " in " << mainDirectory.filename() << '\n';
+                return false;
+            }
+        }
+
         if (!fs::is_regular_file(binary)) {
             std::cerr << "Widgies: widget executable does not exist: " << binary << '\n';
             return false;
