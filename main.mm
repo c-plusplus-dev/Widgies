@@ -412,8 +412,9 @@ int main(int argc, const char* argv[]) {
         if (!widget->build(gum)) {
             splash.stop();
 
-            const bool cmakeBuild =
-                widget->manifest()["build"]["cmake"].value<bool>().value_or(false);
+            auto& widgetManifest = widget->manifest();
+            const bool cmakeBuild = widgetManifest
+                && widgetManifest["build"]["cmake"].value<bool>().value_or(false);
             fs::path fileToReveal = cmakeBuild
                 ? widget->mainDirectory / "CMakeLists.txt"
                 : widget->mainDirectory / "build" / "main.cpp";
