@@ -51,40 +51,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ba91896d-a60a-4fc9-be60-20c6ba11f108" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/WidgiesSDK/.idea/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/WidgiesSDK/.idea/WidgiesSDK.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/WidgiesSDK/.idea/editor.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/WidgiesSDK/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/WidgiesSDK/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/WidgiesSDK/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/WidgiesSDK/CMakeLists.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/WidgiesSDK/include/WidgiesSDK/Color.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/WidgiesSDK/include/WidgiesSDK/Config.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/WidgiesSDK/include/WidgiesSDK/Renderer.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/WidgiesSDK/include/WidgiesSDK/WidgiesSDK.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/WidgiesSDK/src/Renderer.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/WidgiesSDK/src/WidgiesSDK.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/saved/CpuMonitor/manifest.toml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/widgets/CpuMonitor/src/main.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/editor.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/editor.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dist/Widgies.app/Contents/MacOS/Widgies" beforeDir="false" afterPath="$PROJECT_DIR$/dist/Widgies.app/Contents/MacOS/Widgies" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/extensions/CpuMonitor/extension.toml" beforeDir="false" afterPath="$PROJECT_DIR$/extensions/CpuMonitor/extension.toml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.mm" beforeDir="false" afterPath="$PROJECT_DIR$/main.mm" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/widgets/Calender/manifest.toml" beforeDir="false" afterPath="$PROJECT_DIR$/saved/Calender/manifest.toml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/widgets/Calender/src/main.gum" beforeDir="false" afterPath="$PROJECT_DIR$/saved/Calender/src/main.gum" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/widgets/Clock/manifest.toml" beforeDir="false" afterPath="$PROJECT_DIR$/saved/Clock/manifest.toml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/widgets/Clock/src/main.gum" beforeDir="false" afterPath="$PROJECT_DIR$/saved/Clock/src/main.gum" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/widgets/CpuMonitor/manifest.toml" beforeDir="false" afterPath="$PROJECT_DIR$/widgets/CpuMonitor/manifest.toml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/widgets/CpuMonitor/src/main.gum" beforeDir="false" afterPath="$PROJECT_DIR$/saved/CpuMonitor/src/main.gum" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/widgets/ImageView/manifest.toml" beforeDir="false" afterPath="$PROJECT_DIR$/saved/ImageView/manifest.toml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/widgets/ImageView/resources/ProfilePicture.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/saved/ImageView/resources/ProfilePicture.jpg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/widgets/ImageView/resources/Sequoia.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/saved/ImageView/resources/Sequoia.jpg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/widgets/ImageView/resources/sequoia.png" beforeDir="false" afterPath="$PROJECT_DIR$/saved/ImageView/resources/sequoia.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/widgets/ImageView/src/main.gum" beforeDir="false" afterPath="$PROJECT_DIR$/saved/ImageView/src/main.gum" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/widgets/RamMonitor/manifest.toml" beforeDir="false" afterPath="$PROJECT_DIR$/saved/RamMonitor/manifest.toml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/widgets/RamMonitor/src/main.gum" beforeDir="false" afterPath="$PROJECT_DIR$/saved/RamMonitor/src/main.gum" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -124,61 +91,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0222777182510325" />
-      <entry key="MS500" value="1.8726582314013864" />
-      <entry key="S2" value="6.354248541604753" />
-      <entry key="S5" value="11.388901056164126" />
-      <entry key="S10" value="14.819405425441648" />
-      <entry key="S30" value="20.973399742501055" />
-      <entry key="S60" value="31.538991011034053" />
-      <entry key="M2" value="50.34649762512301" />
-      <entry key="M5" value="80.46314849917724" />
-      <entry key="M10" value="102.61602093042389" />
-      <entry key="M15" value="114.43824058600366" />
-      <entry key="M30" value="137.86711317946956" />
-      <entry key="H1" value="174.81602567025422" />
-      <entry key="H2" value="226.098592689099" />
-      <entry key="H4" value="281.44666656772796" />
-      <entry key="D1" value="484.62680758791106" />
-      <entry key="W1" value="1253.2847087337718" />
+      <entry key="MS100" value="1.0402796808918575" />
+      <entry key="MS500" value="3.06241365252745" />
+      <entry key="S2" value="10.359610935287003" />
+      <entry key="S5" value="18.84994877645633" />
+      <entry key="S10" value="26.97272311971227" />
+      <entry key="S30" value="40.720245016642245" />
+      <entry key="S60" value="53.67858305289513" />
+      <entry key="M2" value="74.02842851704735" />
+      <entry key="M5" value="106.13021522470984" />
+      <entry key="M10" value="129.50766342885808" />
+      <entry key="M15" value="141.87606207139606" />
+      <entry key="M30" value="165.93223921463107" />
+      <entry key="H1" value="203.2283176021765" />
+      <entry key="H2" value="254.72148426413676" />
+      <entry key="H4" value="310.21321729543916" />
+      <entry key="D1" value="513.560455063073" />
+      <entry key="W1" value="1282.2604031658843" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.2616626160583415E-65" />
-      <entry key="MS500" value="1.047583992296591E-13" />
-      <entry key="S2" value="5.881794735201358E-4" />
-      <entry key="S5" value="0.07410926178149825" />
-      <entry key="S10" value="0.5251629908416022" />
-      <entry key="S30" value="2.9021688510642374" />
-      <entry key="S60" value="5.880066314330958" />
-      <entry key="M2" value="10.09803445827349" />
-      <entry key="M5" value="16.223085243065523" />
-      <entry key="M10" value="19.844896755398416" />
-      <entry key="M15" value="21.37104574384139" />
-      <entry key="M30" value="23.188677021137696" />
-      <entry key="H1" value="24.354824863370943" />
-      <entry key="H2" value="25.08737835377804" />
-      <entry key="H4" value="25.519381051126267" />
-      <entry key="D1" value="30.361395983532635" />
-      <entry key="W1" value="51.98319345857365" />
+      <entry key="MS100" value="2.739018493436971E-116" />
+      <entry key="MS500" value="7.7182563603106E-24" />
+      <entry key="S2" value="1.7232268417535334E-6" />
+      <entry key="S5" value="0.007187957850474611" />
+      <entry key="S10" value="0.16355379674093815" />
+      <entry key="S30" value="1.9671833908689658" />
+      <entry key="S60" value="4.841091712111852" />
+      <entry key="M2" value="9.162571811655225" />
+      <entry key="M5" value="15.604349446102738" />
+      <entry key="M10" value="19.46278353364987" />
+      <entry key="M15" value="21.09582494488666" />
+      <entry key="M30" value="23.038878857859423" />
+      <entry key="H1" value="24.27603168498666" />
+      <entry key="H2" value="25.046763903541287" />
+      <entry key="H4" value="25.498715769930822" />
+      <entry key="D1" value="30.35729688600034" />
+      <entry key="W1" value="51.982190791942365" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9934416842991043" />
-      <entry key="MS500" value="1.8579493066636705" />
-      <entry key="S2" value="6.303493154860282" />
-      <entry key="S5" value="11.301046797980392" />
-      <entry key="S10" value="15.144368181159274" />
-      <entry key="S30" value="23.669993598620117" />
-      <entry key="S60" value="37.21923735353979" />
-      <entry key="M2" value="60.26980874948145" />
-      <entry key="M5" value="96.5733827084155" />
-      <entry key="M10" value="122.39226770706952" />
-      <entry key="M15" value="135.7600854621039" />
-      <entry key="M30" value="161.02887322051865" />
-      <entry key="H1" value="199.15627217372878" />
-      <entry key="H2" value="251.17811041808812" />
-      <entry key="H4" value="306.9618733249381" />
-      <entry key="D1" value="514.9870833719066" />
-      <entry key="W1" value="1305.2675087800224" />
+      <entry key="MS100" value="1.019007259730438" />
+      <entry key="MS500" value="3.0465482797430936" />
+      <entry key="S2" value="10.344133124926248" />
+      <entry key="S5" value="18.83057808054995" />
+      <entry key="S10" value="27.067013208683104" />
+      <entry key="S30" value="42.54532842547513" />
+      <entry key="S60" value="58.35371872367741" />
+      <entry key="M2" value="83.03172419168565" />
+      <entry key="M5" value="121.62571789645057" />
+      <entry key="M10" value="148.90296822427274" />
+      <entry key="M15" value="162.92321919797465" />
+      <entry key="M30" value="188.94432461011502" />
+      <entry key="H1" value="227.48979288873443" />
+      <entry key="H2" value="279.7603876622188" />
+      <entry key="H4" value="335.7077558472914" />
+      <entry key="D1" value="543.916630849857" />
+      <entry key="W1" value="1334.242200402957" />
     </decayedShown>
   </component>
   <component name="ProjectApplicationVersion">
