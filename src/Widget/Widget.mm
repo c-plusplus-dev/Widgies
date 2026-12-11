@@ -829,6 +829,25 @@ void Widget::render(MyView targetView, Font font) {
     render(executeLegacy(), targetView, font);
 }
 
+std::string Widget::computeSourceHash(const fs::path& path) const {
+    std::ifstream file(path, std::ios::binary);
+    std::ostringstream stream;
+    stream << file.rdbuf();
+    const std::string contents = stream.str();
+
+    // This hash only detects local source changes; it is not a security primitive.
+    const std::size_t hash = std::hash<std::string>{}(contents);
+
+    std::ostringstream hex;
+    hex << std::hex << hash;
+    return hex.str();
+}
+
+void Widget::writeSourceHash(const fs::path& hashFile, const fs::path& path) const {
+    std::ofstream file(hashFile);
+    file << computeSourceHash(path);
+}
+
 void Widget::startDisplayLink(double frameInterval, Font font) {
     if (displayRunning) return;
     displayRunning = true;
