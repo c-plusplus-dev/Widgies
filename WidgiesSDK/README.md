@@ -45,7 +45,7 @@ The callback executes once per frame requested by the host. The process remains 
 
 ## Widget manifest
 
-The Widgies host looks for a prebuilt executable at build/<executable>, relative to the widget directory:
+The Widgies host looks for an executable at build/<executable>, relative to the widget directory. A widget can either provide that executable beforehand or ask Widgies to build it with CMake:
 
     [widget]
     name = "MyWidget"
@@ -56,9 +56,14 @@ The Widgies host looks for a prebuilt executable at build/<executable>, relative
 
     [build]
     executable = "MyWidget"
+    cmake = true
 
     [runtime]
     targetFrameMS = 1000
+
+Set cmake to true to enable automatic compilation. Widgies runs CMake configuration and builds the Release configuration when the widget is loaded. CMake must be available on PATH, and the widget directory must contain a CMakeLists.txt. The CMake target name is inferred from the executable filename (MyWidget in this example). The executable is expected at build/<executable>. CMake's runtime output directory is set accordingly. Subsequent loads use CMake's incremental build behavior.
+
+Omit cmake or set it to false to use a prebuilt executable instead. [build].executable is required for SDK widgets. Older Gum widget manifests without that key continue to use the Gum compiler.
 
 width and height are optional. When both are provided, they define the widget's logical size. Otherwise, the host starts with a 220 by 100 point provisional size and derives a content size from the initial frame. Specifying a size is recommended for widgets whose layout depends on widget.width() or widget.height().
 
