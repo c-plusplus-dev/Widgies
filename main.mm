@@ -411,7 +411,17 @@ int main(int argc, const char* argv[]) {
         widget->setMainDirectory(dir);
         if (!widget->build(gum)) {
             splash.stop();
-            system(fmt(R"(open -R "%s")", (widget->mainDirectory / "build" / "main.cpp").c_str()).c_str());
+
+            const bool cmakeBuild =
+                widget->manifest()["build"]["cmake"].value<bool>().value_or(false);
+            fs::path fileToReveal = cmakeBuild
+                ? widget->mainDirectory / "CMakeLists.txt"
+                : widget->mainDirectory / "build" / "main.cpp";
+            if (!fs::exists(fileToReveal))
+                fileToReveal = widget->mainDirectory / "manifest.toml";
+
+            NSURL* fileURL = [NSURL fileURLWithPath:fileToReveal.string()];
+            [[NSWorkspace sharedWorkspace] activateFileViewerSelectingURLs:@[fileURL]];
             return 1;
         }
 
