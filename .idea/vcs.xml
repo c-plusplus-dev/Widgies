@@ -2,6 +2,7 @@
 <project version="4">
   <component name="VcsDirectoryMappings">
     <mapping directory="$PROJECT_DIR$" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/WidgiesSDK/homebrew-widgies-sdk" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/third_party/Clipper2" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/third_party/Clipper2/CPP/Tests/googletest" vcs="Git" />
   </component>
