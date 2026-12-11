@@ -1,38 +1,66 @@
-import WidgetPacket
-import CpuMonitor
+#include <WidgiesSDK/WidgiesSDK.h>
 
-def loop(widget: WidgetPacket.Widget, frameCount: int): int {
-    calculateCpuUsage()
+#include <string>
 
-    widget.Draw.send(widget.Draw.ColorRect(
-        WidgetPacket.Rect(0, 0, 220, 63),
-        WidgetPacket.Color(0, 0, 0, 255),
-        1
-    ))
+#include "CpuMonitor.hpp"
 
-    let off = 200 / cpuUsagesCount;
+using namespace WidgiesSDK;
 
-    for i in 0->cpuUsagesCount - 1 { # -1 to prevent overflow
-        let height = cpuUsages[i] / 100.0 * 20;
-        let nextHeight = cpuUsages[i + 1] / 100.0 * 20;
-        widget.Draw.send(widget.Draw.Line(
-            10 + i * off,
-            10 + (20 - height),
-            10 + (i + 1) * off,
-            10 + (20 - nextHeight),
-            2,
-            WidgetPacket.Color(255, 0, 0, 255)
-        ))
-    }
+int main() {
+    Widget widget;
+    CpuMonitor cpuMonitor;
 
-    widget.Draw.send(widget.Draw.Text(
-        10,
-        40,
-        fmt("{}%", cpuUsage),
-        WidgetPacket.Color(255, 255, 255, 255)
-    ))
-    return 0
+    return widget.run([&cpuMonitor](Widget& widget) {
+        cpuMonitor.update();
+
+        Renderer& renderer = widget.renderer();
+
+        constexpr float ChartX = 10.0F;
+        constexpr float ChartY = 10.0F;
+        constexpr float ChartWidth = 200.0F;
+        constexpr float ChartHeight = 20.0F;
+
+        // Background.
+        renderer.clear(Color::black);
+
+        // CPU usage history.
+        const auto& usages = cpuMonitor.history();
+
+        constexpr float SampleSpacing =
+            ChartWidth / static_cast<float>(CpuMonitor::HistorySize - 1);
+
+        // Draw the graph.
+        for (std::size_t i = 0; i + 1 < usages.size(); ++i) {
+            const float currentHeight =
+                static_cast<float>(usages[i]) / 100.0F * ChartHeight;
+
+            const float nextHeight =
+                static_cast<float>(usages[i + 1]) / 100.0F * ChartHeight;
+
+            const float x1 = ChartX + static_cast<float>(i) * SampleSpacing;
+            const float y1 = ChartY + ChartHeight - currentHeight;
+
+            const float x2 = ChartX + static_cast<float>(i + 1) * SampleSpacing;
+            const float y2 = ChartY + ChartHeight - nextHeight;
+
+            renderer.drawLine(
+                x1, y1,
+                x2, y2,
+                Color::red,
+                2.0F
+            );
+        }
+
+        // Current CPU usage.
+        const std::string label =
+            std::to_string(cpuMonitor.usage()) + "%";
+
+        renderer.drawText(
+            10.0F,
+            40.0F,
+            13.0F,
+            Color::white,
+            label
+        );
+    });
 }
-
-let widget = WidgetPacket.Widget()
-widget.start(loop)

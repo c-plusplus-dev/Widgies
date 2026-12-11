@@ -354,7 +354,7 @@ fs::path Widget::sdkExecutablePath() const {
 
 bool Widget::build(const fs::path& gumCompiler) {
     auto& config = manifest();
-    if (!config.empty()) {
+    if (config.empty()) {
         std::cerr << "Widgies: invalid manifest: " << (mainDirectory / "manifest.toml") << std::endl;
         return false;
     }
@@ -564,7 +564,7 @@ bool Widget::executeFrame(WidgetIPC::FrameResult& frame,
 void Widget::computeBounds() {
     if (usesSDKProtocol) {
         auto config = toml::parse_file((mainDirectory / "manifest.toml").string());
-        if (!config.empty()) {
+        if (config.empty()) {
             width = DefaultWidgetWidth;
             height = DefaultWidgetHeight;
             return;
@@ -1191,7 +1191,7 @@ toml::parse_result& Widget::manifest() {
 }
 
 void Widget::saveManifest() {
-    if (!computedManifest || !_manifest.empty()) return;
+    if (!computedManifest || _manifest.empty()) return;
     std::ofstream file(mainDirectory / "manifest.toml");
     if (file) file << _manifest;
 }

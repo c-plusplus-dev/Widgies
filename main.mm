@@ -413,7 +413,7 @@ int main(int argc, const char* argv[]) {
             splash.stop();
 
             auto& widgetManifest = widget->manifest();
-            const bool cmakeBuild = widgetManifest
+            const bool cmakeBuild = !widgetManifest.empty()
                 && widgetManifest["build"]["cmake"].value<bool>().value_or(false);
             fs::path fileToReveal = cmakeBuild
                 ? widget->mainDirectory / "CMakeLists.txt"
@@ -421,7 +421,8 @@ int main(int argc, const char* argv[]) {
             if (!fs::exists(fileToReveal))
                 fileToReveal = widget->mainDirectory / "manifest.toml";
 
-            NSURL* fileURL = [NSURL fileURLWithPath:fileToReveal.string()];
+            NSString* nsString = [NSString stringWithUTF8String:fileToReveal.string().c_str()];
+            NSURL* fileURL = [NSURL fileURLWithPath:nsString];
             [[NSWorkspace sharedWorkspace] activateFileViewerSelectingURLs:@[fileURL]];
             return 1;
         }

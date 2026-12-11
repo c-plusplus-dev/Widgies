@@ -6,6 +6,7 @@ author="Ayaan Banday"
 
 [build]
 executable="CpuMonitor" # relative to build
+cmake=true
 
 [runtime]
 targetFrameMS=1000
