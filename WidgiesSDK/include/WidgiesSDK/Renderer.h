@@ -22,6 +22,8 @@ public:
     void fillCircle(float x, float y, float radius, Color color);
     void drawCircle(float x, float y, float radius, Color color, float thickness = 1.0F);
     void drawText(float x, float y, float fontSize, Color color, std::string_view text);
+    // Loads an image from the widget's resources/ directory. The path must be relative.
+    void drawImage(float x, float y, float width, float height, std::string_view path, bool squircle = false);
 
     [[nodiscard]] std::size_t commandCount() const noexcept;
 

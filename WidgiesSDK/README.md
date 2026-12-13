@@ -77,7 +77,7 @@ Older Gum widget manifests with a top-level targetFrameMS remain supported.
 - Widget::events(): input events delivered with the current frame.
 - Widget::renderer(): drawing-command recorder.
 
-Renderer operations: clear, fillRect, drawRect, drawLine, fillCircle, drawCircle, and drawText.
+Renderer operations: clear, fillRect, drawRect, drawLine, fillCircle, drawCircle, drawText, and drawImage. drawImage loads a file from the widget's resources/ directory; pass a relative path such as `ProfilePicture.jpg`.
 
 Commands are batched into one FrameResult message and cleared before the next callback. Commands are emitted in call order.
 

@@ -213,6 +213,10 @@ void expandBounds(const WidgetIPC::DrawCommand& command,
                 + static_cast<double>(command.text.size()) * command.value * 0.62);
             maxY = std::max(maxY, static_cast<double>(command.y + command.value * 1.4F));
             break;
+        case WidgetIPC::DrawType::DrawImage:
+            maxX = std::max(maxX, static_cast<double>(command.x + command.width));
+            maxY = std::max(maxY, static_cast<double>(command.y + command.height));
+            break;
     }
 }
 
@@ -808,6 +812,37 @@ void Widget::render(const WidgetIPC::FrameResult& frame, MyView targetView, Font
                     false
                 };
                 addTextToDraw(targetView, text);
+                break;
+            }
+            case WidgetIPC::DrawType::DrawImage: {
+                const fs::path relativePath(command.text);
+                if (relativePath.empty() || relativePath.is_absolute()
+                    || hasParentTraversal(relativePath))
+                    break;
+
+                std::error_code pathError;
+                const fs::path resourcesRoot =
+                    fs::weakly_canonical(mainDirectory / "resources", pathError);
+                if (pathError) break;
+
+                const fs::path imagePath =
+                    fs::weakly_canonical(resourcesRoot / relativePath, pathError);
+                if (pathError) break;
+
+                const fs::path relativeToRoot = imagePath.lexically_relative(resourcesRoot);
+                if (relativeToRoot.empty() || relativeToRoot.is_absolute()
+                    || hasParentTraversal(relativeToRoot))
+                    break;
+
+                if (!fs::is_regular_file(imagePath, pathError) || pathError)
+                    break;
+
+                Image image{
+                    imagePath.string(),
+                    CGRectMake(command.x, command.y, command.width, command.height),
+                    command.squircle
+                };
+                addImageToDraw(targetView, std::move(image));
                 break;
             }
         }
