@@ -51,26 +51,7 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ba91896d-a60a-4fc9-be60-20c6ba11f108" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/homebrew-widgies/Formula/widgies.rb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/WidgiesSDK/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/WidgiesSDK/.idea/vcs.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/WidgiesSDK/homebrew-widgies-sdk" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/WidgiesSDK/include/WidgiesSDK/Renderer.h" beforeDir="false" afterPath="$PROJECT_DIR$/WidgiesSDK/include/WidgiesSDK/Renderer.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/WidgiesSDK/src/Renderer.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/WidgiesSDK/src/Renderer.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/SplashScreen" beforeDir="false" afterPath="$PROJECT_DIR$/assets/SplashScreen" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dist/Widgies.app/Contents/MacOS/Widgies" beforeDir="false" afterPath="$PROJECT_DIR$/dist/Widgies.app/Contents/MacOS/Widgies" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dist/Widgies.app/Contents/Resources/SplashScreen" beforeDir="false" afterPath="$PROJECT_DIR$/dist/Widgies.app/Contents/Resources/SplashScreen" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Render/Render.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/Render/Render.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Render/Render.mm" beforeDir="false" afterPath="$PROJECT_DIR$/src/Render/Render.mm" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Widget/Widget.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/Widget/Widget.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Widget/Widget.mm" beforeDir="false" afterPath="$PROJECT_DIR$/src/Widget/Widget.mm" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Widget/WidgetProtocol.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Widget/WidgetProtocol.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Widget/WidgetProtocol.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/Widget/WidgetProtocol.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/widgets/CpuMonitor/src/main.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/widgets/CpuMonitor/src/main.cpp" afterDir="false" />
-    </list>
+    <list default="true" id="ba91896d-a60a-4fc9-be60-20c6ba11f108" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -109,61 +90,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0001386229628708" />
-      <entry key="S2" value="1.3552766360052841" />
-      <entry key="S5" value="2.733212871429921" />
-      <entry key="S10" value="3.942961721663091" />
-      <entry key="S30" value="5.25193352504225" />
-      <entry key="S60" value="6.870566255646032" />
-      <entry key="M2" value="12.36363244052611" />
-      <entry key="M5" value="26.76988878438738" />
-      <entry key="M10" value="53.25491386464167" />
-      <entry key="M15" value="84.74567649376696" />
-      <entry key="M30" value="163.4057653965744" />
-      <entry key="H1" value="256.3286079308654" />
-      <entry key="H2" value="351.09367831704856" />
-      <entry key="H4" value="437.238568212586" />
-      <entry key="D1" value="675.5148234202723" />
-      <entry key="W1" value="1452.4304585816503" />
+      <entry key="MS100" value="1.822656517043789" />
+      <entry key="MS500" value="3.6565365106264744" />
+      <entry key="S2" value="5.641822643338894" />
+      <entry key="S5" value="8.610065039399394" />
+      <entry key="S10" value="11.700529892192257" />
+      <entry key="S30" value="25.140380945939107" />
+      <entry key="S60" value="50.35291427501908" />
+      <entry key="M2" value="87.38712329285376" />
+      <entry key="M5" value="138.76547398917523" />
+      <entry key="M10" value="181.8521507737106" />
+      <entry key="M15" value="218.45637407212325" />
+      <entry key="M30" value="304.30631440253705" />
+      <entry key="H1" value="404.85782031837664" />
+      <entry key="H2" value="506.34222970014196" />
+      <entry key="H4" value="597.4977665851994" />
+      <entry key="D1" value="841.6045646446332" />
+      <entry key="W1" value="1619.8717241788333" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0729393813026518E-6" />
-      <entry key="MS500" value="0.06399043127677764" />
-      <entry key="S2" value="0.5029545707683073" />
-      <entry key="S5" value="0.759646446096859" />
-      <entry key="S10" value="0.8717907399579898" />
-      <entry key="S30" value="1.140485985954822" />
-      <entry key="S60" value="2.2315729281352117" />
-      <entry key="M2" value="4.567980215816632" />
-      <entry key="M5" value="8.29459721495451" />
-      <entry key="M10" value="12.3339169571261" />
-      <entry key="M15" value="16.12136887845709" />
-      <entry key="M30" value="24.398361072692886" />
-      <entry key="H1" value="32.21748310878454" />
-      <entry key="H2" value="37.78501752672646" />
-      <entry key="H4" value="41.15446431397208" />
-      <entry key="D1" value="48.683162376765694" />
-      <entry key="W1" value="70.82620449047542" />
+      <entry key="MS100" value="6.450501890931985E-36" />
+      <entry key="MS500" value="9.160489924478594E-8" />
+      <entry key="S2" value="0.017397212784823212" />
+      <entry key="S5" value="0.1977843252965729" />
+      <entry key="S10" value="0.4447299557396698" />
+      <entry key="S30" value="0.7717079723727239" />
+      <entry key="S60" value="1.0163620547934886" />
+      <entry key="M2" value="1.9473166887679554" />
+      <entry key="M5" value="5.5412071864745505" />
+      <entry key="M10" value="10.28539546277002" />
+      <entry key="M15" value="14.433932295121734" />
+      <entry key="M30" value="23.481028738239814" />
+      <entry key="H1" value="32.24597453039756" />
+      <entry key="H2" value="38.61487072745617" />
+      <entry key="H4" value="42.51328104321875" />
+      <entry key="D1" value="50.55626544627429" />
+      <entry key="W1" value="72.79991785919576" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.00287944086410269" />
-      <entry key="MS500" value="0.3349696819974462" />
-      <entry key="S2" value="1.4832326995376615" />
-      <entry key="S5" value="3.2810685531770125" />
-      <entry key="S10" value="4.688665585553399" />
-      <entry key="S30" value="6.338506154552712" />
-      <entry key="S60" value="9.050132192477259" />
-      <entry key="M2" value="16.87084195002815" />
-      <entry key="M5" value="35.0129901488485" />
-      <entry key="M10" value="65.54673908370852" />
-      <entry key="M15" value="100.82871692511017" />
-      <entry key="M30" value="187.77375994109318" />
-      <entry key="H1" value="288.5254092509545" />
-      <entry key="H2" value="388.8661902458724" />
-      <entry key="H4" value="478.38603499751787" />
-      <entry key="D1" value="724.1963188069676" />
-      <entry key="W1" value="1523.2561890233703" />
+      <entry key="MS100" value="1.753863647959618" />
+      <entry key="MS500" value="3.6236083218898947" />
+      <entry key="S2" value="5.6371243907186726" />
+      <entry key="S5" value="8.767563259607329" />
+      <entry key="S10" value="12.103259402388387" />
+      <entry key="S30" value="25.8856998439914" />
+      <entry key="S60" value="51.34566785792715" />
+      <entry key="M2" value="89.30477429857923" />
+      <entry key="M5" value="144.26892868362373" />
+      <entry key="M10" value="192.10053175706912" />
+      <entry key="M15" value="232.85471194335273" />
+      <entry key="M30" value="327.7574869348578" />
+      <entry key="H1" value="437.0827921440822" />
+      <entry key="H2" value="544.9441823008999" />
+      <entry key="H4" value="640.0037576098134" />
+      <entry key="D1" value="892.159100305341" />
+      <entry key="W1" value="1692.6711585693097" />
     </decayedShown>
   </component>
   <component name="ProjectApplicationVersion">
@@ -186,45 +167,45 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;CMake Application.SplashScreen.executor&quot;: &quot;Run&quot;,
-    &quot;CMake Application.Widgies.executor&quot;: &quot;Run&quot;,
-    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
-    &quot;CidrDebugProfileConversion262&quot;: &quot;true&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.RadMigrateCodeStyle&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.west.config.association.type.startup.service&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;SHELLCHECK.PATH&quot;: &quot;/Users/ayaan/Library/Application Support/JetBrains/CLion2026.2/plugins/Shell Script/shellcheck&quot;,
-    &quot;Shell Script.Make.executor&quot;: &quot;Run&quot;,
-    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
-    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultAutoModeForALLUsers.v1&quot;: &quot;true&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/Users/ayaan/CLionProjects/Widgies/widgets&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "CMake Application.SplashScreen.executor": "Run",
+    "CMake Application.Widgies.executor": "Run",
+    "CidrDebugProfileConversion": "true",
+    "CidrDebugProfileConversion262": "true",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.RadMigrateCodeStyle": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "RunOnceActivity.west.config.association.type.startup.service": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "SHELLCHECK.PATH": "/Users/ayaan/Library/Application Support/JetBrains/CLion2026.2/plugins/Shell Script/shellcheck",
+    "Shell Script.Make.executor": "Run",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultAutoModeForALLUsers.v1": "true",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "main",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "/Users/ayaan/CLionProjects/Widgies/homebrew-widgies",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "preferences.lookFeel",
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/widgets" />
