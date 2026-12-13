@@ -114,8 +114,9 @@ Each drawing command record uses the same 6-byte header as input events.
 | 5 | FillCircle | x, y, radius: float32; RGBA |
 | 6 | DrawCircle | x, y, radius: float32; RGBA; thickness: float32 |
 | 7 | DrawText | x, y, fontSize: float32; RGBA; text: UTF-8 string |
+| 8 | DrawImage | x, y, width, height: float32; squircle: uint8; pathLength: uint32; UTF-8 resource path bytes |
 
-The SDK preserves command order. Coordinates use logical widget units. Scaling and clipping are host responsibilities. The host must validate command payload sizes and finite numeric values before rendering.
+The SDK preserves command order. Coordinates use logical widget units. Scaling and clipping are host responsibilities. DrawImage paths are relative to the widget's resources/ directory; the host resolves and validates the path before loading it. The host must validate command payload sizes and finite numeric values before rendering.
 
 ### Shutdown (5)
 

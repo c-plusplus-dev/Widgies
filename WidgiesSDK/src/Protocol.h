@@ -28,7 +28,8 @@ enum class DrawCommand : std::uint16_t {
     DrawLine = 4,
     FillCircle = 5,
     DrawCircle = 6,
-    DrawText = 7
+    DrawText = 7,
+    DrawImage = 8
 };
 
 struct Message {

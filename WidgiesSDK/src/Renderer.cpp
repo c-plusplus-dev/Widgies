@@ -85,6 +85,23 @@ void Renderer::drawText(float x, float y, float fontSize, Color color, std::stri
     detail::appendBytes(_commands, text.data(), text.size());
     ++_commandCount;
 }
+void Renderer::drawImage(float x, float y, float width, float height, std::string_view path, bool squircle) {
+    if (path.empty())
+        throw std::invalid_argument("Image path must not be empty.");
+    if (path.size() > std::numeric_limits<std::uint32_t>::max())
+        throw std::length_error("Image path is too large.");
+
+    const std::size_t payloadSize = 21 + path.size();
+    beginCommand(_commands, detail::DrawCommand::DrawImage, payloadSize);
+    appendFloat(_commands, x);
+    appendFloat(_commands, y);
+    appendFloat(_commands, width);
+    appendFloat(_commands, height);
+    appendBool(_commands, squircle);
+    detail::appendU32(_commands, static_cast<std::uint32_t>(path.size()));
+    detail::appendBytes(_commands, path.data(), path.size());
+    ++_commandCount;
+}
 std::size_t Renderer::commandCount() const noexcept { return _commandCount; }
 void Renderer::reset() noexcept {
     _commands.clear();

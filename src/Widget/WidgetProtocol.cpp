@@ -87,8 +87,9 @@ bool readColor(const std::vector<std::uint8_t>& data, std::size_t& offset, Color
 }
 
 bool readBool(const std::vector<std::uint8_t>& data, std::size_t& offset, bool& value) {
-    if (offset >= data.size()) return false;
-    value = data[offset++];
+    std::uint8_t raw{};
+    if (!readU8(data, offset, raw) || raw > 1) return false;
+    value = raw != 0;
     return true;
 }
 
@@ -284,6 +285,24 @@ bool parseDrawCommand(const std::vector<std::uint8_t>& payload,
             }
             break;
         }
+        case DrawType::DrawImage: {
+            std::uint32_t pathLength{};
+            valid = payloadSize >= 21
+                 && readFloat(payload, offset, command.x)
+                 && readFloat(payload, offset, command.y)
+                 && readFloat(payload, offset, command.width)
+                 && readFloat(payload, offset, command.height)
+                 && readBool(payload, offset, command.squircle)
+                 && readU32(payload, offset, pathLength)
+                 && pathLength > 0
+                 && pathLength == end - offset;
+            if (valid) {
+                command.text.assign(
+                    reinterpret_cast<const char*>(payload.data() + offset), pathLength);
+                offset += pathLength;
+            }
+            break;
+        }
         default:
             // Length-prefixed commands added by a later protocol revision can be skipped.
             offset = end;
@@ -428,7 +447,7 @@ bool receiveFrameResult(int fd, FrameResult& result, std::string& error) {
         DrawCommand command;
         if (!parseDrawCommand(message.payload, offset, command, error)) return false;
         if (static_cast<std::uint16_t>(command.type) >= static_cast<std::uint16_t>(DrawType::Clear)
-            && static_cast<std::uint16_t>(command.type) <= static_cast<std::uint16_t>(DrawType::DrawText))
+            && static_cast<std::uint16_t>(command.type) <= static_cast<std::uint16_t>(DrawType::DrawImage))
             result.commands.push_back(std::move(command));
     }
     if (offset != message.payload.size()) {
