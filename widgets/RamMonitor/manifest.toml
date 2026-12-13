@@ -1,0 +1,14 @@
+[widget]
+name = "RamMonitor"
+id = "io.github.c_plusplus_dev.rammonitor"
+version = "1.0.0"
+author = "Ayaan Banday"
+width = 220
+height = 63
+
+[build]
+executable = "RamMonitor"
+cmake = true
+
+[runtime]
+targetFrameMS = 2500

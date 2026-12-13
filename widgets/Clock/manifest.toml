@@ -1,0 +1,14 @@
+[widget]
+name = "Clock"
+id = "io.github.c_plusplus_dev.clock"
+version = "1.0.0"
+author = "Ayaan Banday"
+width = 100
+height = 100
+
+[build]
+executable = "Clock"
+cmake = true
+
+[runtime]
+targetFrameMS = 16.66666667

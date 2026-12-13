@@ -1,0 +1,14 @@
+[widget]
+name = "Calender"
+id = "io.github.c_plusplus_dev.calender"
+version = "1.0.0"
+author = "Ayaan Banday"
+width = 200
+height = 210
+
+[build]
+executable = "Calender"
+cmake = true
+
+[runtime]
+targetFrameMS = 1000
