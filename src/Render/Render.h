@@ -35,6 +35,7 @@ struct OutlineRect {
     CGRect rect{};
     Color color {0, 0, 0};
     CGFloat thickness = 1.0;
+    bool squircle = false;
 };
 
 struct Text {

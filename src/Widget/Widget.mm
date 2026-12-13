@@ -421,7 +421,7 @@ bool Widget::build(const fs::path& gumCompiler) {
                 fs::absolute(binary.parent_path()).lexically_normal().string();
 
             if (!runBuildCommand({
-                    "cmake", "-S", ".", "-B", "build",
+                    WIDGIES_CMAKE_EXECUTABLE, "-S", ".", "-B", "build",
                     "-DCMAKE_BUILD_TYPE=Release",
                     "-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=" + outputDirectory,
                     "-DCMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE=" + outputDirectory
@@ -432,7 +432,7 @@ bool Widget::build(const fs::path& gumCompiler) {
             }
 
             if (!runBuildCommand({
-                    "cmake", "--build", "build",
+                    WIDGIES_CMAKE_EXECUTABLE, "--build", "build",
                     "--config", "Release",
                     "--target", target
                 }, mainDirectory)) {
@@ -752,7 +752,7 @@ void Widget::render(const WidgetIPC::FrameResult& frame, MyView targetView, Font
                 ColorRect rect{
                     CGRectMake(command.x, command.y, command.width, command.height),
                     command.color,
-                    false
+                    command.squircle
                 };
                 addRectToDraw(targetView, rect);
                 break;
@@ -761,7 +761,8 @@ void Widget::render(const WidgetIPC::FrameResult& frame, MyView targetView, Font
                 OutlineRect rect{
                     CGRectMake(command.x, command.y, command.width, command.height),
                     command.color,
-                    command.thickness
+                    command.thickness,
+                    command.squircle
                 };
                 addOutlineRectToDraw(targetView, rect);
                 break;
@@ -927,7 +928,7 @@ void Widget::startDisplayLink(double frameInterval, Font font) {
 
 void Widget::stopDisplayQueue() {
     if (!displayQueue) return;
-    dispatch_queue_t queue = (__bridge dispatch_queue_t)displayQueue;
+    auto queue = (__bridge dispatch_queue_t)displayQueue;
     dispatch_sync(queue, ^{});
     CFBridgingRelease(displayQueue);
     displayQueue = nullptr;
@@ -937,7 +938,7 @@ void Widget::stopDisplayLink() {
     displayRunning = false;
 
     if (displayTimer) {
-        NSTimer* timer = (__bridge NSTimer*)displayTimer;
+        auto timer = (__bridge NSTimer*)displayTimer;
         [timer invalidate];
         CFBridgingRelease(displayTimer);
         displayTimer = nullptr;

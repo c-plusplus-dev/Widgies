@@ -86,6 +86,12 @@ bool readColor(const std::vector<std::uint8_t>& data, std::size_t& offset, Color
         && readU8(data, offset, color.a);
 }
 
+bool readBool(const std::vector<std::uint8_t>& data, std::size_t& offset, bool& value) {
+    if (offset >= data.size()) return false;
+    value = data[offset++];
+    return true;
+}
+
 bool writeAll(int fd, const std::uint8_t* data, std::size_t size, std::string& error) {
     std::size_t written = 0;
     while (written < size) {
@@ -220,21 +226,23 @@ bool parseDrawCommand(const std::vector<std::uint8_t>& payload,
             valid = payloadSize == 4 && readColor(payload, offset, command.color);
             break;
         case DrawType::FillRect:
-            valid = payloadSize == 20
-                 && readFloat(payload, offset, command.x)
-                 && readFloat(payload, offset, command.y)
-                 && readFloat(payload, offset, command.width)
-                 && readFloat(payload, offset, command.height)
-                 && readColor(payload, offset, command.color);
-            break;
-        case DrawType::DrawRect:
-            valid = payloadSize == 24
+            valid = payloadSize == 21
                  && readFloat(payload, offset, command.x)
                  && readFloat(payload, offset, command.y)
                  && readFloat(payload, offset, command.width)
                  && readFloat(payload, offset, command.height)
                  && readColor(payload, offset, command.color)
-                 && readFloat(payload, offset, command.thickness);
+                 && readBool (payload, offset, command.squircle);
+            break;
+        case DrawType::DrawRect:
+            valid = payloadSize == 25
+                 && readFloat(payload, offset, command.x)
+                 && readFloat(payload, offset, command.y)
+                 && readFloat(payload, offset, command.width)
+                 && readFloat(payload, offset, command.height)
+                 && readColor(payload, offset, command.color)
+                 && readFloat(payload, offset, command.thickness)
+                 && readBool (payload, offset, command.squircle);
             break;
         case DrawType::DrawLine:
             valid = payloadSize == 24

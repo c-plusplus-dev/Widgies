@@ -29,6 +29,9 @@ void beginCommand(std::vector<std::byte>& out, detail::DrawCommand type, std::si
 void appendFloat(std::vector<std::byte>& out, float value) {
     detail::appendFloat(out, value);
 }
+void appendBool(std::vector<std::byte>& out, bool value) {
+    out.push_back(static_cast<std::byte>(value));
+}
 } // namespace
 
 void Renderer::clear(Color color) {
@@ -36,18 +39,20 @@ void Renderer::clear(Color color) {
     appendColor(_commands, color);
     ++_commandCount;
 }
-void Renderer::fillRect(float x, float y, float width, float height, Color color) {
-    beginCommand(_commands, detail::DrawCommand::FillRect, 20);
+void Renderer::fillRect(float x, float y, float width, float height, Color color, bool squircle) {
+    beginCommand(_commands, detail::DrawCommand::FillRect, 21);
     appendFloat(_commands, x); appendFloat(_commands, y);
     appendFloat(_commands, width); appendFloat(_commands, height);
     appendColor(_commands, color);
+    appendBool(_commands, squircle);
     ++_commandCount;
 }
-void Renderer::drawRect(float x, float y, float width, float height, Color color, float thickness) {
-    beginCommand(_commands, detail::DrawCommand::DrawRect, 24);
+void Renderer::drawRect(float x, float y, float width, float height, Color color, float thickness, bool squircle) {
+    beginCommand(_commands, detail::DrawCommand::DrawRect, 25);
     appendFloat(_commands, x); appendFloat(_commands, y);
     appendFloat(_commands, width); appendFloat(_commands, height);
     appendColor(_commands, color); appendFloat(_commands, thickness);
+    appendBool(_commands, squircle);
     ++_commandCount;
 }
 void Renderer::drawLine(float x1, float y1, float x2, float y2, Color color, float thickness) {

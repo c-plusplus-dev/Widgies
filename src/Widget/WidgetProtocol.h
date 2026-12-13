@@ -55,6 +55,7 @@ struct DrawCommand {
     float thickness{};
     Color color{};
     std::string text;
+    bool squircle{};
 };
 
 struct FrameResult {

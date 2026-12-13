@@ -546,7 +546,12 @@ static NSMutableDictionary<NSString *, NSImage *> *gImageCache;
                                           blue:rect.color.b / 255.0
                                          alpha:rect.color.a / 255.0].CGColor);
             CGContextSetLineWidth(context, rect.thickness);
-            CGContextStrokeRect(context, rect.rect);
+            if (rect.squircle) {
+                CGPathRef squirclePath = CreateSquirclePath(rect.rect, 20, 5.5);
+                CGContextAddPath(context, squirclePath);
+                CGContextStrokePath(context);
+                CGPathRelease(squirclePath);
+            } else CGContextStrokeRect(context, rect.rect);
         } else if (type.intValue == OBJTYPE_TEXT) {
             TextObject *obj = (TextObject *)self.objectsToDraw[i];
             Text text = obj->text;

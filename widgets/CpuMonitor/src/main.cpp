@@ -21,7 +21,8 @@ int main() {
         constexpr float ChartHeight = 20.0F;
 
         // Background.
-        renderer.clear(Color::black);
+        renderer.clear(Color::clear);
+        renderer.fillRect(0, 0, 220, 63, Color::black);
 
         // CPU usage history.
         const auto& usages = cpuMonitor.history();

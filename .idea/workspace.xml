@@ -7,6 +7,7 @@
     <option name="/Default/Environment/Hierarchy/GeneratedFilesCacheKey/Timestamp/@EntryValue" value="7" type="long" />
     <option name="/Default/Housekeeping/FeatureSuggestion/FeatureSuggestionManager/DisabledSuggesters/=SwitchToGoToActionSuggester/@EntryIndexedValue" value="true" type="bool" />
     <option name="/Default/Housekeeping/GlobalSettingsUpgraded/IsUpgraded/@EntryValue" value="true" type="bool" />
+    <option name="/Default/Housekeeping/LiveTemplatesHousekeeping/HotspotSessionHintIsShown/@EntryValue" value="true" type="bool" />
     <option name="/Default/Housekeeping/OptionsDialog/SelectedPageId/@EntryValue" value="RiderCppLiveTemplatesSettings" type="string" />
     <option name="/Default/RiderDebugger/RiderRestoreDecompile/RestoreDecompileSetting/@EntryValue" value="false" type="bool" />
   </component>
@@ -50,7 +51,26 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ba91896d-a60a-4fc9-be60-20c6ba11f108" name="Changes" comment="" />
+    <list default="true" id="ba91896d-a60a-4fc9-be60-20c6ba11f108" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/homebrew-widgies/Formula/widgies.rb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/WidgiesSDK/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/WidgiesSDK/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/WidgiesSDK/homebrew-widgies-sdk" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/WidgiesSDK/include/WidgiesSDK/Renderer.h" beforeDir="false" afterPath="$PROJECT_DIR$/WidgiesSDK/include/WidgiesSDK/Renderer.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/WidgiesSDK/src/Renderer.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/WidgiesSDK/src/Renderer.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/SplashScreen" beforeDir="false" afterPath="$PROJECT_DIR$/assets/SplashScreen" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dist/Widgies.app/Contents/MacOS/Widgies" beforeDir="false" afterPath="$PROJECT_DIR$/dist/Widgies.app/Contents/MacOS/Widgies" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dist/Widgies.app/Contents/Resources/SplashScreen" beforeDir="false" afterPath="$PROJECT_DIR$/dist/Widgies.app/Contents/Resources/SplashScreen" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Render/Render.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/Render/Render.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Render/Render.mm" beforeDir="false" afterPath="$PROJECT_DIR$/src/Render/Render.mm" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Widget/Widget.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/Widget/Widget.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Widget/Widget.mm" beforeDir="false" afterPath="$PROJECT_DIR$/src/Widget/Widget.mm" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Widget/WidgetProtocol.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Widget/WidgetProtocol.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Widget/WidgetProtocol.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/Widget/WidgetProtocol.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/widgets/CpuMonitor/src/main.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/widgets/CpuMonitor/src/main.cpp" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -89,61 +109,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.8520076985910428" />
-      <entry key="MS500" value="4.692450230820254" />
-      <entry key="S2" value="11.758296996341418" />
-      <entry key="S5" value="20.63823383223263" />
-      <entry key="S10" value="30.82087619760948" />
-      <entry key="S30" value="62.17187720945455" />
-      <entry key="S60" value="91.30322487759645" />
-      <entry key="M2" value="125.47717010090113" />
-      <entry key="M5" value="172.00475965422717" />
-      <entry key="M10" value="202.9640706176352" />
-      <entry key="M15" value="218.50022008688956" />
-      <entry key="M30" value="246.11236109189394" />
-      <entry key="H1" value="285.3487600178273" />
-      <entry key="H2" value="337.9619163625042" />
-      <entry key="H4" value="394.1618225908817" />
-      <entry key="D1" value="598.2808514099098" />
-      <entry key="W1" value="1367.1641915599325" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0001386229628708" />
+      <entry key="S2" value="1.3552766360052841" />
+      <entry key="S5" value="2.733212871429921" />
+      <entry key="S10" value="3.942961721663091" />
+      <entry key="S30" value="5.25193352504225" />
+      <entry key="S60" value="6.870566255646032" />
+      <entry key="M2" value="12.36363244052611" />
+      <entry key="M5" value="26.76988878438738" />
+      <entry key="M10" value="53.25491386464167" />
+      <entry key="M15" value="84.74567649376696" />
+      <entry key="M30" value="163.4057653965744" />
+      <entry key="H1" value="256.3286079308654" />
+      <entry key="H2" value="351.09367831704856" />
+      <entry key="H4" value="437.238568212586" />
+      <entry key="D1" value="675.5148234202723" />
+      <entry key="W1" value="1452.4304585816503" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.562496789359464E-308" />
-      <entry key="MS500" value="2.746401535888922E-62" />
-      <entry key="S2" value="4.2087551345818957E-16" />
-      <entry key="S5" value="1.0273773933160127E-6" />
-      <entry key="S10" value="0.001955342644445035" />
-      <entry key="S30" value="0.4498132693613587" />
-      <entry key="S60" value="2.3149254906718895" />
-      <entry key="M2" value="6.335986524547542" />
-      <entry key="M5" value="13.463699464493532" />
-      <entry key="M10" value="18.078580321656663" />
-      <entry key="M15" value="20.083347064001405" />
-      <entry key="M30" value="22.479214498058308" />
-      <entry key="H1" value="23.97936016626332" />
-      <entry key="H2" value="24.8932482167557" />
-      <entry key="H4" value="25.42045277734537" />
-      <entry key="D1" value="30.341747756359407" />
-      <entry key="W1" value="51.97838631567022" />
+      <entry key="MS100" value="1.0729393813026518E-6" />
+      <entry key="MS500" value="0.06399043127677764" />
+      <entry key="S2" value="0.5029545707683073" />
+      <entry key="S5" value="0.759646446096859" />
+      <entry key="S10" value="0.8717907399579898" />
+      <entry key="S30" value="1.140485985954822" />
+      <entry key="S60" value="2.2315729281352117" />
+      <entry key="M2" value="4.567980215816632" />
+      <entry key="M5" value="8.29459721495451" />
+      <entry key="M10" value="12.3339169571261" />
+      <entry key="M15" value="16.12136887845709" />
+      <entry key="M30" value="24.398361072692886" />
+      <entry key="H1" value="32.21748310878454" />
+      <entry key="H2" value="37.78501752672646" />
+      <entry key="H4" value="41.15446431397208" />
+      <entry key="D1" value="48.683162376765694" />
+      <entry key="W1" value="70.82620449047542" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.829257522959457" />
-      <entry key="MS500" value="4.672296829261667" />
-      <entry key="S2" value="11.7444604314373" />
-      <entry key="S5" value="20.6246656180672" />
-      <entry key="S10" value="30.803290932087677" />
-      <entry key="S30" value="62.57101952996646" />
-      <entry key="S60" value="93.52643680916147" />
-      <entry key="M2" value="131.69577696875535" />
-      <entry key="M5" value="185.37135505635442" />
-      <entry key="M10" value="220.9783241528659" />
-      <entry key="M15" value="238.53612502674284" />
-      <entry key="M30" value="268.564871902909" />
-      <entry key="H1" value="309.31345960015625" />
-      <entry key="H2" value="362.847210830582" />
-      <entry key="H4" value="419.57804016434727" />
-      <entry key="D1" value="628.6214668267648" />
-      <entry key="W1" value="1419.1421826614203" />
+      <entry key="MS100" value="0.00287944086410269" />
+      <entry key="MS500" value="0.3349696819974462" />
+      <entry key="S2" value="1.4832326995376615" />
+      <entry key="S5" value="3.2810685531770125" />
+      <entry key="S10" value="4.688665585553399" />
+      <entry key="S30" value="6.338506154552712" />
+      <entry key="S60" value="9.050132192477259" />
+      <entry key="M2" value="16.87084195002815" />
+      <entry key="M5" value="35.0129901488485" />
+      <entry key="M10" value="65.54673908370852" />
+      <entry key="M15" value="100.82871692511017" />
+      <entry key="M30" value="187.77375994109318" />
+      <entry key="H1" value="288.5254092509545" />
+      <entry key="H2" value="388.8661902458724" />
+      <entry key="H4" value="478.38603499751787" />
+      <entry key="D1" value="724.1963188069676" />
+      <entry key="W1" value="1523.2561890233703" />
     </decayedShown>
   </component>
   <component name="ProjectApplicationVersion">
@@ -189,7 +209,7 @@
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
     &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultAutoModeForALLUsers.v1&quot;: &quot;true&quot;,
     &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;host/ipc-v1&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
     &quot;last_opened_file_path&quot;: &quot;/Users/ayaan/CLionProjects/Widgies/widgets&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
@@ -214,11 +234,11 @@
       <recent name="$PROJECT_DIR$/widgets/Calender" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/widgets/CpuMonitor/src" />
       <recent name="$PROJECT_DIR$/WidgiesSDK/include/WidgiesSDK" />
       <recent name="$PROJECT_DIR$/saved" />
       <recent name="$PROJECT_DIR$/widgets/ImageView/resources" />
       <recent name="$PROJECT_DIR$/extensions/Clock" />
-      <recent name="$PROJECT_DIR$/src/Render" />
     </key>
   </component>
   <component name="RunManager" selected="CMake Application.Widgies">

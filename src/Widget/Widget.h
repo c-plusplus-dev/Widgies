@@ -14,6 +14,10 @@
 #include "Window/Window.h"
 #include "Widget/WidgetProtocol.h"
 
+#ifndef WIDGIES_CMAKE_EXECUTABLE
+#define WIDGIES_CMAKE_EXECUTABLE "cmake"
+#endif
+
 namespace fs = std::filesystem;
 
 class Widget {

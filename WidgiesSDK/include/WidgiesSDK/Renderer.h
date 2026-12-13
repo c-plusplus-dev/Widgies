@@ -16,8 +16,8 @@ class Widget;
 class Renderer {
 public:
     void clear(Color color);
-    void fillRect(float x, float y, float width, float height, Color color);
-    void drawRect(float x, float y, float width, float height, Color color, float thickness = 1.0F);
+    void fillRect(float x, float y, float width, float height, Color color, bool squircle = true);
+    void drawRect(float x, float y, float width, float height, Color color, float thickness = 1.0F, bool squircle = true);
     void drawLine(float x1, float y1, float x2, float y2, Color color, float thickness = 1.0F);
     void fillCircle(float x, float y, float radius, Color color);
     void drawCircle(float x, float y, float radius, Color color, float thickness = 1.0F);

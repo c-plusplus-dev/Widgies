@@ -10,7 +10,6 @@ set(RESOURCE_FILES
         assets/JetBrainsMono-Regular.ttf
         assets/Widgies.icns
         assets/SplashScreen
-        /usr/local/bin/gumc
 )
 
 set_source_files_properties(${RESOURCE_FILES} PROPERTIES
@@ -60,6 +59,14 @@ set_target_properties(Widgies PROPERTIES
 )
 
 target_compile_options(Widgies PRIVATE -fobjc-arc)
+
+set(WIDGIES_CMAKE_EXECUTABLE "" CACHE FILEPATH "CMake executable")
+
+if(WIDGIES_CMAKE_EXECUTABLE)
+    target_compile_definitions(Widgies PRIVATE
+        WIDGIES_CMAKE_EXECUTABLE="${WIDGIES_CMAKE_EXECUTABLE}"
+    )
+endif()
 
 add_executable(SplashScreen
         "Splash Screen.mm"
