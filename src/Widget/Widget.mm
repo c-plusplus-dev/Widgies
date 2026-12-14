@@ -252,7 +252,7 @@ std::string computeWidgetBuildHash(const fs::path& widgetRoot,
                                    const std::string& target) {
     CC_SHA256_CTX context{};
     if (CC_SHA256_Init(&context) != 1) {
-        std::cerr << "Widgies: could not initialize the widget build hash.\\n";
+        std::cerr << "Widgies: could not initialize the widget build hash.\n";
         return {};
     }
 
@@ -287,7 +287,7 @@ std::string computeWidgetBuildHash(const fs::path& widgetRoot,
         || !updateString(cmakeExecutable)
         || !updateString(target)
         || !updateString("Release")) {
-        std::cerr << "Widgies: could not update the widget build hash.\\n";
+        std::cerr << "Widgies: could not update the widget build hash.\n";
         return {};
     }
 
@@ -297,7 +297,7 @@ std::string computeWidgetBuildHash(const fs::path& widgetRoot,
     const fs::recursive_directory_iterator end;
     if (iteratorError) {
         std::cerr << "Widgies: could not scan widget files in " << widgetRoot
-                  << ": " << iteratorError.message() << '\\n';
+                  << ": " << iteratorError.message() << '\n';
         return {};
     }
 
@@ -305,7 +305,7 @@ std::string computeWidgetBuildHash(const fs::path& widgetRoot,
         const fs::path relative = iterator->path().lexically_relative(widgetRoot);
         if (relative.empty()) {
             std::cerr << "Widgies: could not make a widget path relative to "
-                      << widgetRoot << '\\n';
+                      << widgetRoot << '\n';
             return {};
         }
 
@@ -313,7 +313,7 @@ std::string computeWidgetBuildHash(const fs::path& widgetRoot,
         const bool isDirectory = iterator->is_directory(statusError);
         if (statusError) {
             std::cerr << "Widgies: could not inspect " << iterator->path()
-                      << ": " << statusError.message() << '\\n';
+                      << ": " << statusError.message() << '\n';
             return {};
         }
 
@@ -325,7 +325,7 @@ std::string computeWidgetBuildHash(const fs::path& widgetRoot,
             const bool isRegularFile = iterator->is_regular_file(statusError);
             if (statusError) {
                 std::cerr << "Widgies: could not inspect " << iterator->path()
-                          << ": " << statusError.message() << '\\n';
+                          << ": " << statusError.message() << '\n';
                 return {};
             }
             if (isRegularFile)
@@ -335,7 +335,7 @@ std::string computeWidgetBuildHash(const fs::path& widgetRoot,
         iterator.increment(iteratorError);
         if (iteratorError) {
             std::cerr << "Widgies: could not finish scanning widget files in "
-                      << widgetRoot << ": " << iteratorError.message() << '\\n';
+                      << widgetRoot << ": " << iteratorError.message() << '\n';
             return {};
         }
     }
@@ -347,7 +347,7 @@ std::string computeWidgetBuildHash(const fs::path& widgetRoot,
     });
 
     if (!updateLength(static_cast<std::uint64_t>(files.size()))) {
-        std::cerr << "Widgies: could not update the widget build hash.\\n";
+        std::cerr << "Widgies: could not update the widget build hash.\n";
         return {};
     }
 
@@ -359,20 +359,20 @@ std::string computeWidgetBuildHash(const fs::path& widgetRoot,
         const std::uintmax_t rawSize = fs::file_size(path, sizeError);
         if (sizeError || rawSize > std::numeric_limits<std::uint64_t>::max()) {
             std::cerr << "Widgies: could not read the size of widget file " << path
-                      << (sizeError ? ": " + sizeError.message() : std::string{}) << '\\n';
+                      << (sizeError ? ": " + sizeError.message() : std::string{}) << '\n';
             return {};
         }
 
         const std::uint64_t fileSize = static_cast<std::uint64_t>(rawSize);
         if (!updateString(relative) || !updateLength(fileSize)) {
-            std::cerr << "Widgies: could not update the widget build hash.\\n";
+            std::cerr << "Widgies: could not update the widget build hash.\n";
             return {};
         }
 
         std::ifstream input(path, std::ios::binary);
         if (!input) {
             std::cerr << "Widgies: could not open widget file for hashing: "
-                      << path << '\\n';
+                      << path << '\n';
             return {};
         }
 
@@ -385,7 +385,7 @@ std::string computeWidgetBuildHash(const fs::path& widgetRoot,
             if (bytesRead <= 0
                 || !update(buffer.data(), static_cast<std::size_t>(bytesRead))) {
                 std::cerr << "Widgies: failed while hashing widget file: "
-                          << path << '\\n';
+                          << path << '\n';
                 return {};
             }
             remaining -= static_cast<std::uint64_t>(bytesRead);
@@ -394,14 +394,14 @@ std::string computeWidgetBuildHash(const fs::path& widgetRoot,
         char extraByte = 0;
         if (input.get(extraByte) || !input.eof()) {
             std::cerr << "Widgies: widget file changed while being hashed: "
-                      << path << '\\n';
+                      << path << '\n';
             return {};
         }
     }
 
     unsigned char digest[CC_SHA256_DIGEST_LENGTH]{};
     if (CC_SHA256_Final(digest, &context) != 1) {
-        std::cerr << "Widgies: could not finalize the widget build hash.\\n";
+        std::cerr << "Widgies: could not finalize the widget build hash.\n";
         return {};
     }
 
@@ -418,14 +418,14 @@ void writeWidgetBuildHash(const fs::path& hashFile, const std::string& hash) {
         std::ofstream output(temporaryFile, std::ios::binary | std::ios::trunc);
         if (!output) {
             std::cerr << "Widgies: could not write widget build hash: "
-                      << temporaryFile << '\\n';
+                      << temporaryFile << '\n';
             return;
         }
-        output << hash << '\\n';
+        output << hash << '\n';
         output.flush();
         if (!output) {
             std::cerr << "Widgies: failed to write widget build hash: "
-                      << temporaryFile << '\\n';
+                      << temporaryFile << '\n';
             output.close();
             std::error_code ignored;
             fs::remove(temporaryFile, ignored);
@@ -438,7 +438,7 @@ void writeWidgetBuildHash(const fs::path& hashFile, const std::string& hash) {
     fs::rename(temporaryFile, hashFile, renameError);
     if (renameError) {
         std::cerr << "Widgies: could not replace widget build hash " << hashFile
-                  << ": " << renameError.message() << '\\n';
+                  << ": " << renameError.message() << '\n';
         std::error_code ignored;
         fs::remove(temporaryFile, ignored);
     }
@@ -636,7 +636,7 @@ bool Widget::build(const fs::path& gumCompiler) {
                 mainDirectory, WIDGIES_CMAKE_EXECUTABLE, target);
             if (cmakeBuildHash.empty()) {
                 std::cerr << "Widgies: could not calculate the build hash for "
-                          << mainDirectory.filename() << '\\n';
+                          << mainDirectory.filename() << '\n';
                 return false;
             }
 
@@ -650,13 +650,13 @@ bool Widget::build(const fs::path& gumCompiler) {
                 std::string cachedHash;
                 if (cachedHashFile >> cachedHash && cachedHash == cmakeBuildHash) {
                     std::cout << "Widgies: " << mainDirectory.filename()
-                              << " is up to date; skipping CMake build.\\n";
+                              << " is up to date; skipping CMake build.\n";
                     return true;
                 }
             }
 
             std::cout << "Widgies: changes detected in "
-                      << mainDirectory.filename() << "; rebuilding.\\n";
+                      << mainDirectory.filename() << "; rebuilding.\n";
 
             if (!runBuildCommand({
                     WIDGIES_CMAKE_EXECUTABLE, "-S", ".", "-B", "build",
