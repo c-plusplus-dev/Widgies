@@ -20,7 +20,7 @@ constexpr std::array<Slide, 2> Slides{{
     {"Sequoia.jpg", 214.0F, 130.0F}
 }};
 
-constexpr float HoldDuration = 5.0F;
+constexpr float HoldDuration = 0.0F;
 constexpr float TransitionDuration = 1.0F;
 
 float easeInOut(float value) {
@@ -68,11 +68,14 @@ int main() {
     bool transitioning = false;
     float elapsed = 0.0F;
 
+    const float padding = 16.0F;
+    const float halfPadding = padding / 2.0f;
+
     return widget.run([&](Widget& widget) {
         const float dt = std::clamp(widget.dt(), 0.0F, 0.25F);
 
-        const float width = widget.width();
-        const float height = widget.height();
+        const float width = widget.width() - padding;
+        const float height = widget.height() - padding;
 
         Renderer& renderer = widget.renderer();
 
@@ -106,7 +109,7 @@ int main() {
 
         renderer.fillRect(
             0.0F, 0.0F,
-            width, height,
+            width + padding, height + padding,
             Color::black,
             true
         );
@@ -114,7 +117,7 @@ int main() {
         if (!transitioning) {
             drawImageFit(
                 renderer,
-                0.0F, 0.0F,
+                halfPadding, halfPadding,
                 width, height,
                 Slides[currentSlide],
                 true
@@ -128,21 +131,22 @@ int main() {
         const std::size_t nextSlide =
             (currentSlide + 1U) % Slides.size();
 
-        const float offset = width * eased;
+        const float offset = (width + halfPadding) * eased;
 
         // Old image exits to the left.
         drawImageFit(
             renderer,
-            -offset, 0.0F,
+            halfPadding - offset, halfPadding,
             width, height,
             Slides[currentSlide],
             true
         );
 
-        // New image enters from the right.
+        // New image enters from the right, with a halfPadding gap.
         drawImageFit(
             renderer,
-            width - offset, 0.0F,
+            halfPadding + width + halfPadding - offset,
+            halfPadding,
             width, height,
             Slides[nextSlide],
             true

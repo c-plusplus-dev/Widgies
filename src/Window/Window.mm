@@ -73,18 +73,18 @@ MyView WindowHandler::view() const {
 
 void WindowHandler::setOrigin(CGPoint origin) {
     if (!nsWindow) return;
-    NSWindow *window = (__bridge NSWindow *)nsWindow;
+    auto window = (__bridge NSWindow *)nsWindow;
     [window setFrameOrigin:origin];
 }
 
 void WindowHandler::show() const {
     if (!nsWindow) return;
-    NSWindow *window = (__bridge NSWindow *)nsWindow;
+    auto window = (__bridge NSWindow *)nsWindow;
     [window makeKeyAndOrderFront:nil];
 }
 
 void WindowHandler::displayNow() const {
     if (!nsWindow) return;
-    NSWindow *window = (__bridge NSWindow *)nsWindow;
+    auto window = (__bridge NSWindow *)nsWindow;
     [window displayIfNeeded];
 }

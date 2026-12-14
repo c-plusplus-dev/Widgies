@@ -620,6 +620,7 @@ static NSMutableDictionary<NSString *, NSImage *> *gImageCache;
             }
 
             if (image) {
+                obj->image.rect.origin.y = dirtyRect.size.height - obj->image.rect.size.height - obj->image.rect.origin.y;
                 if (obj->image.squircle) {
                     CGContextSaveGState(context);
 
