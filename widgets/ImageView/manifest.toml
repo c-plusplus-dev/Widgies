@@ -3,8 +3,8 @@ name = "ImageView"
 id = "io.github.c_plusplus_dev.imageview"
 version = "1.0.0"
 author = "Ayaan Banday"
-width = 512
-height = 512
+width = 128
+height = 128
 
 [build]
 executable = "ImageView"

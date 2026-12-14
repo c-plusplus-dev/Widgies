@@ -15,7 +15,7 @@
 #include "Widget/WidgetProtocol.h"
 
 #ifndef WIDGIES_CMAKE_EXECUTABLE
-#define WIDGIES_CMAKE_EXECUTABLE "cmake"
+#define WIDGIES_CMAKE_EXECUTABLE "/opt/homebrew/bin/cmake"
 #endif
 
 namespace fs = std::filesystem;

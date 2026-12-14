@@ -49,7 +49,8 @@ int main() {
         const int today = static_cast<int>(static_cast<unsigned int>(todayDate.day()));
 
         Renderer& renderer = widget.renderer();
-        renderer.clear(Color::black);
+        renderer.clear(Color::clear);
+        renderer.fillRect(0, 0, 200, 210, Color::black, true);
 
         const std::string heading =
             std::string{MonthNames.at(month - 1U)} + " " + std::to_string(year);

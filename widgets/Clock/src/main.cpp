@@ -47,7 +47,8 @@ int main() {
 
     return widget.run([](Widget& widget) {
         Renderer& renderer = widget.renderer();
-        renderer.clear(Color::black);
+        renderer.clear(Color::clear);
+        renderer.fillRect(0, 0, 100, 100, Color::black, true);
 
         renderer.fillCircle(Center, Center, 46.0F, Color{245, 246, 248, 255});
         renderer.drawCircle(Center, Center, 46.0F, Color{80, 80, 80, 255}, 1.5F);

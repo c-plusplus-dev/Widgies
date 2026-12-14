@@ -14,7 +14,8 @@ int main() {
         (void)ramMonitor.update();
 
         Renderer& renderer = widget.renderer();
-        renderer.clear(Color::black);
+        renderer.clear(Color::clear);
+        renderer.fillRect(0, 0, 220, 63, Color::black, true);
 
         constexpr float ChartX = 10.0F;
         constexpr float ChartY = 9.0F;

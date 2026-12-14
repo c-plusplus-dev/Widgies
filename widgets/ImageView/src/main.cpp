@@ -1,3 +1,4 @@
+
 #include <WidgiesSDK/WidgiesSDK.h>
 
 #include <algorithm>
@@ -7,6 +8,7 @@
 using namespace WidgiesSDK;
 
 namespace {
+
 struct Slide {
     std::string_view path;
     float width;
@@ -18,8 +20,45 @@ constexpr std::array<Slide, 2> Slides{{
     {"Sequoia.jpg", 214.0F, 130.0F}
 }};
 
-constexpr float HoldDuration = 1.0F;
-constexpr float TransitionDuration = 0.5F;
+constexpr float HoldDuration = 5.0F;
+constexpr float TransitionDuration = 1.0F;
+
+float easeInOut(float value) {
+    return value * value * (3.0F - 2.0F * value);
+}
+
+void drawImageFit(
+    Renderer& renderer,
+    float x,
+    float y,
+    float width,
+    float height,
+    const Slide& slide,
+    bool squircle = false
+) {
+    if (slide.width <= 0.0F || slide.height <= 0.0F ||
+        width <= 0.0F || height <= 0.0F) {
+        return;
+    }
+
+    const float scale = std::min(
+        width / slide.width,
+        height / slide.height
+    );
+
+    const float scaledWidth = slide.width * scale;
+    const float scaledHeight = slide.height * scale;
+
+    renderer.drawImage(
+        x + (width - scaledWidth) * 0.5F,
+        y + (height - scaledHeight) * 0.5F,
+        scaledWidth,
+        scaledHeight,
+        slide.path,
+        squircle
+    );
+}
+
 }
 
 int main() {
@@ -28,49 +67,84 @@ int main() {
     std::size_t currentSlide = 0;
     bool transitioning = false;
     float elapsed = 0.0F;
-    float displayedWidth = Slides[0].width;
-    float displayedHeight = Slides[0].height;
-    float transitionStartWidth = displayedWidth;
-    float transitionStartHeight = displayedHeight;
 
     return widget.run([&](Widget& widget) {
         const float dt = std::clamp(widget.dt(), 0.0F, 0.25F);
 
-        if (!transitioning) {
+        const float width = widget.width();
+        const float height = widget.height();
+
+        Renderer& renderer = widget.renderer();
+
+        float progress = 0.0F;
+
+        if (transitioning) {
             elapsed += dt;
-            if (elapsed >= HoldDuration) {
+
+            progress = std::clamp(
+                elapsed / TransitionDuration,
+                0.0F,
+                1.0F
+            );
+
+            if (progress >= 1.0F) {
+                currentSlide = (currentSlide + 1U) % Slides.size();
+                transitioning = false;
                 elapsed = 0.0F;
-                transitioning = true;
-                transitionStartWidth = displayedWidth;
-                transitionStartHeight = displayedHeight;
+                progress = 0.0F;
             }
         } else {
             elapsed += dt;
-            const float progress =
-                std::clamp(elapsed / TransitionDuration, 0.0F, 1.0F);
-            const float eased = progress * progress * (3.0F - 2.0F * progress);
 
-            const std::size_t nextSlide = (currentSlide + 1U) % Slides.size();
-            displayedWidth = transitionStartWidth
-                + (Slides[nextSlide].width - transitionStartWidth) * eased;
-            displayedHeight = transitionStartHeight
-                + (Slides[nextSlide].height - transitionStartHeight) * eased;
-
-            if (progress >= 1.0F) {
-                currentSlide = nextSlide;
-                displayedWidth = Slides[currentSlide].width;
-                displayedHeight = Slides[currentSlide].height;
-                transitioning = false;
+            if (elapsed >= HoldDuration) {
+                transitioning = true;
                 elapsed = 0.0F;
             }
         }
 
-        Renderer& renderer = widget.renderer();
-        renderer.clear(Color::black);
-        renderer.drawImage(
+        renderer.clear(Color::clear);
+
+        renderer.fillRect(
             0.0F, 0.0F,
-            displayedWidth, displayedHeight,
-            Slides[currentSlide].path,
+            width, height,
+            Color::black,
+            true
+        );
+
+        if (!transitioning) {
+            drawImageFit(
+                renderer,
+                0.0F, 0.0F,
+                width, height,
+                Slides[currentSlide],
+                true
+            );
+
+            return;
+        }
+
+        const float eased = easeInOut(progress);
+
+        const std::size_t nextSlide =
+            (currentSlide + 1U) % Slides.size();
+
+        const float offset = width * eased;
+
+        // Old image exits to the left.
+        drawImageFit(
+            renderer,
+            -offset, 0.0F,
+            width, height,
+            Slides[currentSlide],
+            true
+        );
+
+        // New image enters from the right.
+        drawImageFit(
+            renderer,
+            width - offset, 0.0F,
+            width, height,
+            Slides[nextSlide],
             true
         );
     });

@@ -22,7 +22,7 @@ int main() {
 
         // Background.
         renderer.clear(Color::clear);
-        renderer.fillRect(0, 0, 220, 63, Color::black);
+        renderer.fillRect(0, 0, 220, 63, Color::black, true);
 
         // CPU usage history.
         const auto& usages = cpuMonitor.history();
